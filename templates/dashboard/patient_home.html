@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard — Healthify{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row align-items-center mb-5">
+    <div class="col">
+      <h2 style="font-weight:800;color:var(--dark);">
+        Welcome back, <span class="gradient-text">{{ user.first_name|default:user.username }}</span>! 👋
+      </h2>
+      <p style="color:var(--text-light);">Manage your health journey from here.</p>
+    </div>
+    <div class="col-auto">
+      <a href="{% url 'doctors:list' %}" class="btn btn-hfy"><i class="bi bi-search"></i> Find Doctors</a>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-3 col-6">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#E3F2FD;"><span style="font-size:1.5rem;">📅</span></div>
+        <div class="dash-stat-value">{{ total_appts }}</div>
+        <div class="dash-stat-label">Appointments</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#FFF3E0;"><span style="font-size:1.5rem;">⏳</span></div>
+        <div class="dash-stat-value text-warning">{{ unpaid_count }}</div>
+        <div class="dash-stat-label">Unpaid</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#E8F5E9;"><span style="font-size:1.5rem;">💳</span></div>
+        <div class="dash-stat-value text-success">Rs. {{ total_spent|floatformat:0 }}</div>
+        <div class="dash-stat-label">Spent</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#FCE4EC;"><span style="font-size:1.5rem;">👨‍⚕️</span></div>
+        <div class="dash-stat-value">{{ doctors_visited }}</div>
+        <div class="dash-stat-label">Doctors Visited</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Upcoming Appointments -->
+    <div class="col-lg-8">
+      <div class="hfy-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 style="font-weight:700;margin:0;">Upcoming Appointments</h4>
+          <a href="{% url 'appointments:my_appointments' %}" class="text-primary fw-600" style="text-decoration:none;font-size:0.9rem;">View All →</a>
+        </div>
+
+        {% if upcoming %}
+          <div class="list-group list-group-flush">
+            {% for appt in upcoming %}
+            <div class="list-group-item px-0 py-3 d-flex align-items-center gap-3 border-0 border-bottom">
+              <div style="width:50px;height:50px;border-radius:12px;background:var(--primary);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">
+                <span>{{ appt.appointment_date|date:"M" }}</span>
+                <span style="font-size:1.1rem;line-height:1;">{{ appt.appointment_date|date:"d" }}</span>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="mb-0 fw-700">Dr. {{ appt.doctor.user.full_name }}</h6>
+                <small class="text-muted">{{ appt.doctor.specialty.name }} · {{ appt.appointment_time|time:"g:i A" }}</small>
+              </div>
+              <div>
+                {% if appt.payment_status == 'unpaid' %}
+                  <a href="{% url 'payments:pay' appt.pk %}" class="btn btn-sm btn-outline-warning fw-600">Pay Now</a>
+                {% else %}
+                  <span class="badge bg-success-soft text-success">Paid</span>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-4">
+            <p class="text-muted mb-0">No upcoming appointments.</p>
+            <a href="{% url 'doctors:list' %}" class="btn btn-link btn-sm">Book One Now</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Recent Payments -->
+    <div class="col-lg-4">
+      <div class="hfy-card p-4">
+        <h4 style="font-weight:700;margin-bottom:1.5rem;">Recent Payments</h4>
+        {% if payments %}
+          {% for pay in payments %}
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div style="width:40px;height:40px;border-radius:50%;background:#F0FDF4;color:#16A34A;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-700 text-dark" style="font-size:0.9rem;">Rs. {{ pay.amount|floatformat:0 }}</div>
+              <small class="text-muted">{{ pay.created_at|date:"d M, Y" }}</small>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted small text-center py-3">No payment history yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

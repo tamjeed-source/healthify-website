@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% block title %}Find Doctors — Healthify{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="section-badge">Kharian's Finest</div>
+        <h1 class="page-title">Find Your <span>Doctor</span></h1>
+        <p class="page-subtitle">Browse verified doctors by specialty, availability and more.</p>
+      </div>
+      <div class="col-lg-6">
+        <!-- Search Bar -->
+        <form method="get" action="{% url 'doctors:list' %}" id="searchForm">
+          <div class="search-bar-wrap">
+            <i class="bi bi-search search-ico"></i>
+            <input type="text" name="q" value="{{ query }}" class="form-control search-input"
+                   placeholder="Search by name, specialty..." id="doctorSearch" />
+            <button type="submit" class="btn btn-hfy search-btn">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- ====== FILTER SIDEBAR ====== -->
+    <div class="col-lg-3">
+      <div class="filter-card">
+        <div class="filter-head">
+          <i class="bi bi-funnel-fill me-2"></i>Filters
+          <a href="{% url 'doctors:list' %}" class="filter-clear">Clear All</a>
+        </div>
+
+        <form method="get" action="{% url 'doctors:list' %}" id="filterForm">
+          {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+
+          <!-- Specialty Filter -->
+          <div class="filter-section">
+            <div class="filter-label">Specialty</div>
+            {% for spec in specialties %}
+            <label class="filter-option">
+              <input type="radio" name="specialty" value="{{ spec.id }}"
+                     {% if selected_specialty == spec.id|stringformat:'s' %}checked{% endif %}
+                     onchange="document.getElementById('filterForm').submit()">
+              <span>{{ spec.icon }} {{ spec.name }}</span>
+            </label>
+            {% endfor %}
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="filter-section">
+            <div class="filter-label">Availability</div>
+            <label class="filter-option">
+              <input type="checkbox" name="available" value="1"
+                     {% if available_today %}checked{% endif %}
+                     onchange="document.getElementById('filterForm').submit()">
+              <span>🟢 Available Today</span>
+            </label>
+          </div>
+
+          <!-- Fee Filter -->
+          <div class="filter-section">
+            <div class="filter-label">Max Fee (PKR)</div>
+            <input type="range" name="max_fee" class="form-range fee-range"
+                   min="200" max="3000" step="100"
+                   value="{{ max_fee|default:'3000' }}"
+                   id="feeRange"
+                   onchange="document.getElementById('feeDisplay').textContent=this.value; document.getElementById('filterForm').submit()">
+            <div class="fee-display">Up to PKR <span id="feeDisplay">{{ max_fee|default:'3000' }}</span></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====== DOCTOR CARDS GRID ====== -->
+    <div class="col-lg-9">
+      <!-- Results Bar -->
+      <div class="results-bar mb-4">
+        <span class="results-count"><strong>{{ total_count }}</strong> doctors found</span>
+        {% if query or selected_specialty or available_today %}
+        <a href="{% url 'doctors:list' %}" class="results-reset">
+          <i class="bi bi-x-circle me-1"></i>Reset Filters
+        </a>
+        {% endif %}
+      </div>
+
+      {% if doctors %}
+      <div class="row g-4">
+        {% for doctor in doctors %}
+        <div class="col-md-6 col-xl-4">
+          <div class="doctor-card">
+            <!-- Available Badge -->
+            {% if doctor.is_available_today %}
+            <span class="avail-badge">🟢 Available</span>
+            {% else %}
+            <span class="avail-badge unavail">🔴 Unavailable</span>
+            {% endif %}
+
+            <!-- Doctor Avatar -->
+            <div class="doctor-card-top">
+              {% if doctor.user.profile_picture %}
+                <img src="{{ doctor.user.profile_picture.url }}" alt="Dr. {{ doctor.user.full_name }}" class="doc-avatar" />
+              {% else %}
+                <div class="doc-avatar-placeholder">
+                  {{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}
+                </div>
+              {% endif %}
+              <div class="doc-rating">
+                ⭐ {{ doctor.average_rating|default:"New" }}
+                {% if doctor.review_count > 0 %}
+                <small>({{ doctor.review_count }})</small>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Doctor Info -->
+            <div class="doctor-card-body">
+              <h5 class="doc-name">{{ doctor.full_name }}</h5>
+              <div class="doc-spec">
+                {% if doctor.specialty %}{{ doctor.specialty.icon }} {{ doctor.specialty.name }}{% endif %}
+              </div>
+              <div class="doc-qual">{{ doctor.qualification }}</div>
+
+              <div class="doc-meta">
+                <span><i class="bi bi-briefcase me-1"></i>{{ doctor.experience_years }} yrs exp</span>
+                <span><i class="bi bi-geo-alt me-1"></i>Kharian</span>
+              </div>
+
+              <div class="doc-fee-row">
+                <div class="doc-fee">
+                  <span class="fee-label">Fee</span>
+                  <span class="fee-amount">PKR {{ doctor.consultation_fee }}</span>
+                </div>
+                <a href="{% url 'doctors:detail' doctor.pk %}" class="btn-view-doc">
+                  View Profile <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <!-- No Doctors Found -->
+      <div class="empty-state">
+        <div style="font-size:4rem;margin-bottom:1rem;">🔍</div>
+        <h4>No doctors found</h4>
+        <p>Try adjusting your search filters.</p>
+        <a href="{% url 'doctors:list' %}" class="btn btn-hfy mt-2">View All Doctors</a>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Page Header */
+.page-header {
+  background: linear-gradient(135deg,#EBF8FF,#F0FFFE);
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.page-title { font-size:2.5rem; font-weight:800; color:var(--dark); margin:0.5rem 0; }
+.page-title span { color:var(--primary); }
+.page-subtitle { color:var(--text-light); margin:0; }
+
+/* Search Bar */
+.search-bar-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  box-shadow: var(--shadow-lg);
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
+  border: 2px solid var(--border);
+}
+.search-bar-wrap:focus-within { border-color: var(--primary); }
+.search-ico { color: var(--text-light); margin-right: 0.5rem; font-size: 1.1rem; }
+.search-input { border: none !important; box-shadow: none !important; background: transparent; flex:1; font-size:0.95rem; }
+.search-btn { border-radius: 50px !important; padding: 0.5rem 1.5rem; flex-shrink: 0; }
+
+/* Filter Sidebar */
+.filter-card {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: sticky;
+  top: 90px;
+}
+.filter-head {
+  background: var(--primary);
+  color: white;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.filter-clear { color: rgba(255,255,255,0.75); font-size:0.8rem; text-decoration:none; }
+.filter-clear:hover { color: white; }
+.filter-section { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+.filter-label { font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-light); margin-bottom:0.6rem; }
+.filter-option { display:flex; align-items:center; gap:0.5rem; cursor:pointer; padding:0.3rem 0; font-size:0.875rem; color:var(--text); }
+.filter-option input { cursor:pointer; accent-color:var(--primary); }
+.filter-option span { transition:color 0.2s; }
+.filter-option:hover span { color:var(--primary); }
+.fee-range { width:100%; accent-color:var(--primary); margin:0.5rem 0; }
+.fee-display { font-size:0.85rem; font-weight:600; color:var(--primary); }
+
+/* Results Bar */
+.results-bar { display:flex; align-items:center; justify-content:space-between; }
+.results-count { font-size:0.95rem; color:var(--text-light); }
+.results-count strong { color:var(--dark); font-size:1.1rem; }
+.results-reset { font-size:0.875rem; color:var(--danger); text-decoration:none; font-weight:600; }
+.results-reset:hover { opacity:0.8; }
+
+/* Doctor Card */
+.doctor-card {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+.doctor-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(0,119,182,0.2); }
+.avail-badge {
+  position:absolute; top:0.75rem; right:0.75rem;
+  font-size:0.72rem; font-weight:600;
+  background:rgba(0,200,83,0.1); color:#1B5E20;
+  padding:0.25rem 0.6rem; border-radius:50px;
+}
+.avail-badge.unavail { background:rgba(229,57,53,0.1); color:#B71C1C; }
+
+.doctor-card-top {
+  background: linear-gradient(135deg,#EBF8FF,#E3F2FD);
+  padding: 2rem 1.25rem 1rem;
+  text-align: center;
+  position: relative;
+}
+.doc-avatar { width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid white; box-shadow:var(--shadow); }
+.doc-avatar-placeholder {
+  width:90px; height:90px; border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  color:white; font-size:1.75rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  border:3px solid white; box-shadow:var(--shadow);
+  margin: 0 auto;
+}
+.doc-rating {
+  position:absolute; bottom:-14px; left:50%; transform:translateX(-50%);
+  background:white; border:1px solid var(--border); border-radius:50px;
+  padding:0.25rem 0.75rem; font-size:0.8rem; font-weight:700;
+  white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.doc-rating small { color:var(--text-light); font-weight:400; }
+
+.doctor-card-body { padding: 1.75rem 1.25rem 1.25rem; }
+.doc-name { font-weight:800; font-size:1.05rem; color:var(--dark); margin-bottom:0.3rem; }
+.doc-spec { font-size:0.875rem; color:var(--primary); font-weight:600; margin-bottom:0.2rem; }
+.doc-qual { font-size:0.78rem; color:var(--text-light); margin-bottom:0.75rem; }
+.doc-meta { display:flex; gap:1rem; font-size:0.78rem; color:var(--text-light); margin-bottom:1rem; }
+.doc-meta i { color:var(--primary); }
+.doc-fee-row { display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border); }
+.fee-label { font-size:0.72rem; color:var(--text-light); display:block; }
+.fee-amount { font-weight:800; font-size:1rem; color:var(--dark); }
+.btn-view-doc {
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  color:white; padding:0.45rem 1rem; border-radius:50px;
+  font-size:0.8rem; font-weight:600; text-decoration:none;
+  display:inline-flex; align-items:center; gap:0.3rem;
+  transition:var(--transition);
+}
+.btn-view-doc:hover { color:white; box-shadow:0 4px 15px rgba(0,119,182,0.35); transform:translateY(-2px); }
+
+/* Empty State */
+.empty-state { text-align:center; padding:4rem 2rem; }
+.empty-state h4 { font-weight:700; color:var(--dark); margin-bottom:0.5rem; }
+.empty-state p { color:var(--text-light); }
+</style>
+{% endblock %}

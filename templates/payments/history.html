@@ -1,0 +1,430 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment History — Healthify{% endblock %}
+
+{% block extra_css %}
+<style>
+.history-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f172a 100%);
+    padding: 50px 0 80px;
+}
+
+/* ── Page Header ── */
+.page-header {
+    margin-bottom: 36px;
+}
+.page-header h2 {
+    color: #e2e8f0;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin: 0;
+}
+.page-header p {
+    color: #64748b;
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+}
+
+/* ── Stats Row ── */
+.stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+.stat-icon.green  { background: rgba(16,185,129,0.15); }
+.stat-icon.blue   { background: rgba(26,108,248,0.15); }
+.stat-icon.purple { background: rgba(124,58,237,0.15); }
+.stat-icon.orange { background: rgba(245,158,11,0.15); }
+.stat-info small { color: #64748b; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-info h5 { color: #e2e8f0; font-weight: 700; font-size: 1.3rem; margin: 2px 0 0; }
+
+/* ── Filter Bar ── */
+.filter-bar {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.filter-bar input, .filter-bar select {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: #e2e8f0;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.filter-bar input:focus, .filter-bar select:focus {
+    border-color: #1a6cf8;
+    background: rgba(26,108,248,0.08);
+}
+.filter-bar select option { background: #1e293b; color: #e2e8f0; }
+.filter-bar input::placeholder { color: #475569; }
+
+/* ── Transaction Table ── */
+.txn-table-wrap {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+}
+.txn-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.txn-table thead th {
+    background: rgba(255,255,255,0.05);
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    white-space: nowrap;
+}
+.txn-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.15s;
+}
+.txn-table tbody tr:last-child { border-bottom: none; }
+.txn-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+.txn-table tbody td {
+    padding: 16px 20px;
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    vertical-align: middle;
+}
+
+/* ── Ref ID ── */
+.ref-id {
+    font-family: monospace;
+    color: #60a5fa;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ── Doctor Cell ── */
+.doc-cell { display: flex; align-items: center; gap: 10px; }
+.doc-avatar-sm {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a6cf8, #0ea5e9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+}
+.doc-cell-info small { color: #475569; display: block; font-size: 0.75rem; }
+
+/* ── Method Badge ── */
+.method-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.method-chip.card      { background: rgba(26,108,248,0.12); color: #60a5fa; border: 1px solid rgba(26,108,248,0.25); }
+.method-chip.jazzcash  { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+.method-chip.easypaisa { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+.method-chip.bank      { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+
+/* ── Status Badge ── */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.status-chip.success  { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+.status-chip.pending  { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+.status-chip.failed   { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+.status-chip.refunded { background: rgba(124,58,237,0.12); color: #a78bfa; border: 1px solid rgba(124,58,237,0.25); }
+
+/* ── Amount ── */
+.amount-col { font-weight: 700; color: #34d399; }
+
+/* ── Action Link ── */
+.view-btn {
+    background: rgba(26,108,248,0.1);
+    border: 1px solid rgba(26,108,248,0.25);
+    color: #60a5fa;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.view-btn:hover {
+    background: rgba(26,108,248,0.2);
+    color: #93c5fd;
+}
+
+/* ── Empty State ── */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.4;
+}
+.empty-state h5 { color: #e2e8f0; font-weight: 600; }
+.empty-state p  { color: #64748b; font-size: 0.9rem; }
+.btn-book {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #1a6cf8, #0ea5e9);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: all 0.25s;
+}
+.btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26,108,248,0.4);
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .txn-table thead { display: none; }
+    .txn-table tbody tr { display: block; padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .txn-table tbody td { display: flex; justify-content: space-between; padding: 6px 0; border: none; font-size: 0.85rem; }
+    .txn-table tbody td::before {
+        content: attr(data-label);
+        color: #64748b;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="history-wrapper">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <h2><i class="bi bi-clock-history me-2 text-primary"></i>Payment History</h2>
+        <p>All your consultation fee transactions in one place.</p>
+      </div>
+      <a href="{% url 'appointments:my_appointments' %}" class="btn-book" style="margin-top:0;">
+        <i class="bi bi-calendar-plus"></i>Book Appointment
+      </a>
+    </div>
+
+    <!-- ── Stats ── -->
+    {% with total_paid=payments|length %}
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-icon green">💰</div>
+          <div class="stat-info">
+            <small>Total Spent</small>
+            <h5>PKR
+              {% with total=0 %}
+                {% for p in payments %}{% if p.status == 'success' %}{{ p.amount|add:total }}{% endif %}{% endfor %}
+              {% endwith %}
+            </h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-icon blue">📋</div>
+          <div class="stat-info">
+            <small>Total Transactions</small>
+            <h5>{{ payments|length }}</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-icon purple">✅</div>
+          <div class="stat-info">
+            <small>Successful</small>
+            <h5>{{ payments|length }}</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-icon orange">🏥</div>
+          <div class="stat-info">
+            <small>Doctors Visited</small>
+            <h5>{{ payments|length }}</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endwith %}
+
+    {% if payments %}
+
+    <!-- ── Filter Bar ── -->
+    <div class="filter-bar">
+      <i class="bi bi-funnel" style="color:#64748b;"></i>
+      <input type="text" id="searchInput" placeholder="Search by doctor or reference…" style="flex:1; min-width:180px;">
+      <select id="methodFilter">
+        <option value="">All Methods</option>
+        <option value="card">💳 Card</option>
+        <option value="jazzcash">📱 JazzCash</option>
+        <option value="easypaisa">🟢 EasyPaisa</option>
+        <option value="bank">🏦 Bank</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="success">✅ Success</option>
+        <option value="pending">⏳ Pending</option>
+        <option value="failed">❌ Failed</option>
+        <option value="refunded">↩️ Refunded</option>
+      </select>
+    </div>
+
+    <!-- ── Table ── -->
+    <div class="txn-table-wrap">
+      <table class="txn-table" id="txnTable">
+        <thead>
+          <tr>
+            <th>Ref ID</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in payments %}
+          <tr data-method="{{ p.method }}" data-status="{{ p.status }}"
+              data-search="{{ p.transaction_ref }} {{ p.appointment.doctor.full_name }}">
+            <td data-label="Ref ID">
+              <span class="ref-id">{{ p.transaction_ref }}</span>
+            </td>
+            <td data-label="Doctor">
+              <div class="doc-cell">
+                <div class="doc-avatar-sm">
+                  {{ p.appointment.doctor.full_name|first|upper }}
+                </div>
+                <div class="doc-cell-info">
+                  <span>Dr. {{ p.appointment.doctor.full_name }}</span>
+                  <small>{{ p.appointment.doctor.specialization }}</small>
+                </div>
+              </div>
+            </td>
+            <td data-label="Date">
+              {{ p.paid_at|date:"d M Y"|default:"—" }}<br>
+              <small style="color:#64748b;">{{ p.paid_at|time:"h:i A"|default:"" }}</small>
+            </td>
+            <td data-label="Method">
+              <span class="method-chip {{ p.method }}">
+                {% if p.method == 'card' %}💳 {{ p.card_brand }} ••{{ p.card_last4 }}
+                {% elif p.method == 'jazzcash' %}📱 JazzCash
+                {% elif p.method == 'easypaisa' %}🟢 EasyPaisa
+                {% else %}🏦 Bank Transfer
+                {% endif %}
+              </span>
+            </td>
+            <td data-label="Amount">
+              <span class="amount-col">PKR {{ p.amount }}</span>
+            </td>
+            <td data-label="Status">
+              <span class="status-chip {{ p.status }}">
+                {% if p.status == 'success' %}✓{% elif p.status == 'pending' %}⏳{% elif p.status == 'failed' %}✗{% else %}↩{% endif %}
+                {{ p.get_status_display }}
+              </span>
+            </td>
+            <td data-label="Action">
+              <a href="{% url 'payments:receipt' pk=p.pk %}" class="view-btn">
+                <i class="bi bi-receipt me-1"></i>Receipt
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="txn-table-wrap">
+      <div class="empty-state">
+        <div class="empty-icon">💳</div>
+        <h5>No Payments Yet</h5>
+        <p>You haven't made any consultation fee payments.<br>Book an appointment to get started.</p>
+        <a href="{% url 'doctors:list' %}" class="btn-book">
+          <i class="bi bi-search"></i>Find a Doctor
+        </a>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── Live Search + Filters ──
+const searchInput  = document.getElementById('searchInput');
+const methodFilter = document.getElementById('methodFilter');
+const statusFilter = document.getElementById('statusFilter');
+const rows = document.querySelectorAll('#txnTable tbody tr');
+
+function filterRows() {
+    const q  = (searchInput?.value || '').toLowerCase();
+    const m  = methodFilter?.value || '';
+    const s  = statusFilter?.value || '';
+    rows.forEach(row => {
+        const search = (row.dataset.search || '').toLowerCase();
+        const method = row.dataset.method || '';
+        const status = row.dataset.status || '';
+        const show = (!q || search.includes(q))
+                  && (!m || method === m)
+                  && (!s || status === s);
+        row.style.display = show ? '' : 'none';
+    });
+}
+
+searchInput?.addEventListener('input', filterRows);
+methodFilter?.addEventListener('change', filterRows);
+statusFilter?.addEventListener('change', filterRows);
+</script>
+{% endblock %}

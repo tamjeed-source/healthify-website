@@ -1,0 +1,94 @@
+{% extends 'dashboard/admin_base.html' %}
+{% block title %}Doctor Verification{% endblock %}
+{% block page_title %}Doctor Verification{% endblock %}
+{% block breadcrumb %}Doctors{% endblock %}
+
+{% block content %}
+
+<div class="ap-section">
+  <div class="ap-section-head">
+    <h6><i class="bi bi-person-badge me-2" style="color:#f59e0b;"></i>Doctors — Verify / Reject</h6>
+    <span class="chip chip-warning">{{ pending_doctors }} Pending</span>
+  </div>
+
+  <div class="ap-section-body">
+    <div style="overflow-x:auto;">
+      <table class="ap-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Doctor</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Joined</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in doctors %}
+          <tr>
+            <td style="color:#334155;">{{ forloop.counter }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="av-sm" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
+                  {{ d.first_name|first|upper }}{{ d.last_name|first|upper }}
+                </div>
+                <div>
+                  <div style="font-weight:600;color:#e2e8f0;font-size:.88rem;">Dr. {{ d.full_name }}</div>
+                  {% if d.doctor_profile.specialization %}
+                  <small style="color:#475569;">{{ d.doctor_profile.specialization }}</small>
+                  {% endif %}
+                </div>
+              </div>
+            </td>
+            <td style="color:#94a3b8;">{{ d.email }}</td>
+            <td style="color:#94a3b8;">{{ d.phone|default:"—" }}</td>
+            <td style="color:#64748b;font-size:.8rem;">{{ d.date_joined|date:"d M Y" }}</td>
+            <td>
+              {% if d.is_verified %}
+                <span class="chip chip-success"><i class="bi bi-patch-check-fill"></i> Verified</span>
+              {% else %}
+                <span class="chip chip-warning"><i class="bi bi-hourglass-split"></i> Pending</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                {% if not d.is_verified %}
+                <form method="post" action="{% url 'dashboard:admin_verify_doctor' pk=d.pk %}" style="margin:0;">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="verify">
+                  <button type="submit" class="btn-ap btn-ap-success btn-ap-sm">
+                    <i class="bi bi-check-lg"></i> Verify
+                  </button>
+                </form>
+                {% else %}
+                <form method="post" action="{% url 'dashboard:admin_verify_doctor' pk=d.pk %}" style="margin:0;"
+                      onsubmit="return confirm('Revoke verification for Dr. {{ d.full_name }}?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="reject">
+                  <button type="submit" class="btn-ap btn-ap-danger btn-ap-sm">
+                    <i class="bi bi-x-lg"></i> Revoke
+                  </button>
+                </form>
+                {% endif %}
+                <a href="/admin/accounts/customuser/{{ d.pk }}/change/"
+                   class="btn-ap btn-ap-primary btn-ap-sm">
+                  <i class="bi bi-pencil"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" style="text-align:center;padding:40px;color:#475569;">
+              No doctors registered yet.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

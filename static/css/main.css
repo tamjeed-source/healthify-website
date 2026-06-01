@@ -1,0 +1,461 @@
+/* ============================================
+   Healthify — Main CSS
+   Medical Blue Theme | Poppins Font
+   ============================================ */
+
+:root {
+  --primary: #0077B6;
+  --primary-dark: #005A8E;
+  --primary-light: #00B4D8;
+  --accent: #90E0EF;
+  --success: #00C853;
+  --warning: #FFB300;
+  --danger: #E53935;
+  --dark: #0D1B2A;
+  --text: #2D3748;
+  --text-light: #718096;
+  --bg: #F7FAFC;
+  --white: #FFFFFF;
+  --border: #E2E8F0;
+  --shadow: 0 4px 24px rgba(0,119,182,0.10);
+  --shadow-lg: 0 8px 40px rgba(0,119,182,0.15);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.hfy-navbar {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0,119,182,0.08);
+  transition: var(--transition);
+}
+
+.hfy-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.hfy-brand .brand-icon { font-size: 1.8rem; }
+.hfy-brand .brand-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hfy-nav-link {
+  color: var(--text) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  position: relative;
+}
+.hfy-nav-link:hover, .hfy-nav-link.active {
+  color: var(--primary) !important;
+  background: rgba(0,119,182,0.08);
+}
+
+.hfy-toggler {
+  border: none;
+  font-size: 1.5rem;
+  color: var(--primary);
+  background: rgba(0,119,182,0.08);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.6rem;
+}
+
+/* Nav Buttons */
+.hfy-btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--white) !important;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(0,119,182,0.3);
+}
+.hfy-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,119,182,0.4);
+}
+
+.hfy-btn-outline {
+  border: 2px solid var(--primary);
+  color: var(--primary) !important;
+  padding: 0.4rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: transparent;
+  transition: var(--transition);
+}
+.hfy-btn-outline:hover {
+  background: var(--primary);
+  color: var(--white) !important;
+  transform: translateY(-2px);
+}
+
+/* User Avatar */
+.hfy-user-btn {
+  background: rgba(0,119,182,0.08);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  padding: 0.3rem 1rem 0.3rem 0.4rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text);
+  transition: var(--transition);
+}
+.hfy-user-btn:hover { border-color: var(--primary); background: rgba(0,119,182,0.1); }
+
+.nav-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+.nav-avatar-placeholder {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Dropdown */
+.hfy-dropdown {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 0.5rem;
+  min-width: 220px;
+}
+.hfy-dropdown .dropdown-header {
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+}
+.hfy-dropdown .dropdown-item {
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.hfy-dropdown .dropdown-item:hover { background: rgba(0,119,182,0.08); color: var(--primary); }
+
+/* ============================================
+   FLASH MESSAGES
+   ============================================ */
+.messages-container {
+  position: fixed;
+  top: 80px;
+  right: 1.5rem;
+  z-index: 9999;
+  max-width: 400px;
+  width: 100%;
+}
+.hfy-alert {
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 0.75rem;
+  animation: slideInRight 0.4s ease;
+}
+.hfy-alert-success { background: #E8F5E9; color: #2E7D32; }
+.hfy-alert-error, .hfy-alert-danger { background: #FFEBEE; color: #C62828; }
+.hfy-alert-warning { background: #FFF8E1; color: #F57F17; }
+.hfy-alert-info { background: #E3F2FD; color: #1565C0; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================
+   BUTTONS (Global)
+   ============================================ */
+.btn-hfy {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.7rem 2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(0,119,182,0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-hfy:hover {
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,119,182,0.4);
+}
+.btn-hfy-outline {
+  border: 2px solid var(--white);
+  color: var(--white);
+  background: transparent;
+  border-radius: 50px;
+  padding: 0.65rem 2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-hfy-outline:hover {
+  background: var(--white);
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.hfy-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  overflow: hidden;
+}
+.hfy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(0,119,182,0.2);
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.section-badge {
+  display: inline-block;
+  background: rgba(0,119,182,0.1);
+  color: var(--primary);
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+}
+.section-title span { color: var(--primary); }
+.section-subtitle {
+  color: var(--text-light);
+  font-size: 1rem;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+.hfy-form-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.hfy-form-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: white;
+}
+.hfy-form-header h2 { font-weight: 800; font-size: 1.75rem; }
+.hfy-form-header p { opacity: 0.9; font-size: 0.9rem; margin: 0; }
+.hfy-form-body { padding: 2rem; }
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.form-control, .form-select {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  background: #FAFBFC;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0,119,182,0.1);
+  background: var(--white);
+  outline: none;
+}
+.form-control.is-invalid { border-color: var(--danger); }
+.invalid-feedback { font-size: 0.8rem; color: var(--danger); }
+
+/* Input with Icon */
+.input-icon-group { position: relative; }
+.input-icon-group .form-control { padding-left: 2.75rem; }
+.input-icon-group .input-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.hfy-footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.8);
+  padding: 4rem 0 0;
+  margin-top: 5rem;
+}
+.hfy-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hfy-footer .brand-icon { font-size: 1.8rem; }
+.hfy-footer .brand-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+}
+.footer-desc { font-size: 0.875rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+.footer-heading { color: white; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.875rem; transition: var(--transition); }
+.footer-links a:hover { color: var(--primary-light); padding-left: 4px; }
+.footer-contact { list-style: none; padding: 0; }
+.footer-contact li { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.6rem; font-size: 0.875rem; color: rgba(255,255,255,0.6); }
+.footer-contact li i { color: var(--primary-light); margin-top: 3px; flex-shrink: 0; }
+.footer-socials { display: flex; gap: 0.75rem; }
+.social-link {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+.social-link:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+.footer-divider { border-color: rgba(255,255,255,0.08); margin: 2.5rem 0 1.5rem; }
+.footer-bottom { padding-bottom: 1.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+/* ============================================
+   DASHBOARD CARDS
+   ============================================ */
+.dash-stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.dash-stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.dash-stat-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.dash-stat-value { font-size: 2rem; font-weight: 800; color: var(--dark); }
+.dash-stat-label { font-size: 0.85rem; color: var(--text-light); font-weight: 500; }
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.text-primary-hfy { color: var(--primary) !important; }
+.bg-primary-hfy { background: var(--primary) !important; }
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-up { animation: fadeInUp 0.6s ease forwards; }
+.animate-up-delay { animation: fadeInUp 0.6s ease 0.2s both; }
+.animate-up-delay-2 { animation: fadeInUp 0.6s ease 0.4s both; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .section-title { font-size: 1.7rem; }
+  .hfy-form-header { padding: 1.75rem 1.25rem; }
+  .hfy-form-body { padding: 1.25rem; }
+  .messages-container { right: 0.75rem; left: 0.75rem; max-width: 100%; }
+}

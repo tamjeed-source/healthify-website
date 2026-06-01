@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Cancel Appointment — Healthify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="hfy-card text-center">
+        <div class="p-5">
+          <div style="font-size:4rem;margin-bottom:1rem;">⚠️</div>
+          <h3 style="font-weight:800;color:var(--dark);margin-bottom:0.5rem;">Cancel Appointment?</h3>
+          <p style="color:var(--text-light);margin-bottom:1.5rem;">
+            Are you sure you want to cancel your appointment with
+            <strong>{{ appointment.doctor.full_name }}</strong> on
+            <strong>{{ appointment.appointment_date|date:"F d, Y" }}</strong> at
+            <strong>{{ appointment.appointment_time|time:"g:i A" }}</strong>?
+          </p>
+          <div class="cancel-info-box mb-4">
+            <div class="ci-row"><span>Doctor</span><strong>{{ appointment.doctor.full_name }}</strong></div>
+            <div class="ci-row"><span>Specialty</span><strong>{% if appointment.doctor.specialty %}{{ appointment.doctor.specialty.name }}{% endif %}</strong></div>
+            <div class="ci-row"><span>Date</span><strong>{{ appointment.appointment_date|date:"M d, Y" }}</strong></div>
+            <div class="ci-row"><span>Time</span><strong>{{ appointment.appointment_time|time:"g:i A" }}</strong></div>
+          </div>
+          <div class="d-flex gap-3 justify-content-center">
+            <a href="{% url 'appointments:detail' appointment.pk %}" class="btn btn-lg"
+               style="border:2px solid var(--border);border-radius:50px;padding:0.7rem 2rem;font-weight:600;color:var(--text);">
+              <i class="bi bi-arrow-left me-1"></i> Go Back
+            </a>
+            <form method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-lg"
+                      style="background:#E53935;color:white;border:none;border-radius:50px;padding:0.7rem 2rem;font-weight:600;">
+                <i class="bi bi-x-circle me-1"></i> Yes, Cancel
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.cancel-info-box { background:#FFF8E1;border:1px solid #FFB300;border-radius:var(--radius);padding:1rem 1.25rem;text-align:left; }
+.ci-row { display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px dashed #FFB300;font-size:0.875rem; }
+.ci-row:last-child { border-bottom:none; }
+.ci-row span { color:#7B5800; }
+</style>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block title %}Appointment #{{ appointment.pk }} — Healthify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- LEFT: Summary -->
+    <div class="col-lg-4">
+      <div class="hfy-card mb-3">
+        <div class="card-head">
+          <h5><i class="bi bi-receipt me-2"></i>Appointment Details</h5>
+        </div>
+        <div class="p-3">
+          <div class="detail-row"><span>ID</span><strong>#{{ appointment.pk }}</strong></div>
+          <div class="detail-row"><span>Date</span><strong>{{ appointment.appointment_date|date:"F d, Y" }}</strong></div>
+          <div class="detail-row"><span>Time</span><strong>{{ appointment.appointment_time|time:"g:i A" }}</strong></div>
+          <div class="detail-row"><span>Status</span>
+            <span class="appt-badge badge-{{ appointment.status_color }}">{{ appointment.get_status_display }}</span>
+          </div>
+          <div class="detail-row"><span>Fee</span><strong class="text-primary">PKR {{ appointment.consultation_fee }}</strong></div>
+          <div class="detail-row"><span>Payment</span><strong>{{ appointment.get_payment_status_display }}</strong></div>
+          <div class="detail-row"><span>Booked On</span><strong>{{ appointment.created_at|date:"M d, Y" }}</strong></div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="hfy-card">
+        <div class="card-head"><h5><i class="bi bi-lightning me-2"></i>Actions</h5></div>
+        <div class="p-3 d-flex flex-column gap-2">
+          {% if appointment.status in 'pending,confirmed' %}
+          <a href="{% url 'appointments:cancel' appointment.pk %}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-x-circle me-1"></i> Cancel Appointment
+          </a>
+          {% endif %}
+
+          {% if appointment.payment_status == 'unpaid' and appointment.status != 'cancelled' and is_patient_owner %}
+          <a href="{% url 'payments:pay' appointment.pk %}" class="btn btn-success btn-sm">
+            <i class="bi bi-credit-card me-1"></i> Pay Online Now
+          </a>
+          {% endif %}
+
+          {% if is_patient_owner %}
+          <a href="{% url 'appointments:my_appointments' %}" class="btn btn-hfy btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> My Appointments
+          </a>
+          {% endif %}
+          {% if is_doctor_owner %}
+          <a href="{% url 'appointments:doctor_appointments' %}" class="btn btn-hfy btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> All Patients
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Parties + Notes -->
+    <div class="col-lg-8">
+
+      <!-- Doctor & Patient -->
+      <div class="hfy-card mb-3">
+        <div class="card-head"><h5><i class="bi bi-people me-2"></i>Participants</h5></div>
+        <div class="p-3">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="party-card">
+                <div class="party-label">👨‍⚕️ Doctor</div>
+                <div class="party-name">{{ appointment.doctor.full_name }}</div>
+                <div class="party-sub">{% if appointment.doctor.specialty %}{{ appointment.doctor.specialty.icon }} {{ appointment.doctor.specialty.name }}{% endif %}</div>
+                <div class="party-sub">{{ appointment.doctor.clinic_name|default:"" }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="party-card patient-party">
+                <div class="party-label">🧑‍🦱 Patient</div>
+                <div class="party-name">{{ appointment.patient.full_name }}</div>
+                <div class="party-sub">{{ appointment.patient.phone|default:"—" }}</div>
+                <div class="party-sub">{{ appointment.patient.city }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reason -->
+      {% if appointment.reason %}
+      <div class="hfy-card mb-3">
+        <div class="card-head"><h5><i class="bi bi-chat-text me-2"></i>Reason for Visit</h5></div>
+        <div class="p-3">
+          <p style="color:var(--text);margin:0;line-height:1.7;">{{ appointment.reason }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Doctor Notes -->
+      {% if appointment.notes %}
+      <div class="hfy-card mb-3">
+        <div class="card-head"><h5><i class="bi bi-journal-medical me-2"></i>Doctor's Notes</h5></div>
+        <div class="p-3">
+          <p style="color:var(--text);margin:0;line-height:1.7;">{{ appointment.notes }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Doctor Update Form -->
+      {% if notes_form %}
+      <div class="hfy-card">
+        <div class="card-head">
+          <h5><i class="bi bi-pencil-square me-2"></i>Update Appointment</h5>
+          <p>Add diagnosis notes and update appointment status.</p>
+        </div>
+        <div class="p-3">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-600">Status</label>
+              {{ notes_form.status }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-600">Diagnosis Notes</label>
+              {{ notes_form.notes }}
+            </div>
+            <button type="submit" class="btn btn-hfy">
+              <i class="bi bi-save me-1"></i> Save Update
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.card-head { padding:1rem 1.25rem;border-bottom:1px solid var(--border); }
+.card-head h5 { font-weight:700;margin:0;color:var(--dark); }
+.card-head p { font-size:0.82rem;color:var(--text-light);margin:0.2rem 0 0; }
+.detail-row { display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px dashed var(--border);font-size:0.875rem; }
+.detail-row:last-child { border-bottom:none; }
+.detail-row span { color:var(--text-light); }
+.appt-badge { padding:0.28rem 0.75rem;border-radius:50px;font-size:0.73rem;font-weight:700; }
+.badge-warning{background:#FFF8E1;color:#F57F17;} .badge-primary{background:#E3F2FD;color:#1565C0;} .badge-success{background:#E8F5E9;color:#2E7D32;} .badge-danger{background:#FFEBEE;color:#C62828;} .badge-secondary{background:#ECEFF1;color:#546E7A;}
+.party-card { background:linear-gradient(135deg,#EBF8FF,#E3F2FD);border-radius:var(--radius-sm);padding:1rem;border:1px solid rgba(0,119,182,0.1); }
+.patient-party { background:linear-gradient(135deg,#F3E5F5,#EDE7F6); }
+.party-label { font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-light);margin-bottom:0.4rem; }
+.party-name { font-weight:700;font-size:1rem;color:var(--dark); }
+.party-sub { font-size:0.8rem;color:var(--text-light); }
+</style>
+{% endblock %}

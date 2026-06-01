@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard — Healthify{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row align-items-center mb-5">
+    <div class="col">
+      <h2 style="font-weight:800;color:var(--dark);">
+        Dr. <span class="gradient-text">{{ user.first_name }}</span>'s Dashboard 👨‍⚕️
+      </h2>
+      <p style="color:var(--text-light);">
+        {% if not user.is_verified %}
+          <span style="color:#F57F17;font-weight:600;"><i class="bi bi-exclamation-triangle-fill me-1"></i>Your account is pending admin verification.</span>
+        {% else %}
+          <span style="color:var(--success);font-weight:600;"><i class="bi bi-shield-check-fill me-1"></i>Verified Doctor</span>
+        {% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="hfy-card p-4 text-center">
+    <div style="font-size:4rem;margin-bottom:1rem;">🏗️</div>
+    <h4 style="font-weight:700;">Full Doctor Dashboard Coming in Phase 8!</h4>
+    <p style="color:var(--text-light);">Schedule, patient list, and report upload will be here soon.</p>
+  </div>
+</div>
+{% endblock %}

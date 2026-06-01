@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard — Healthify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="dash-header mb-4">
+    <div>
+      <h2 style="font-weight:800;color:var(--dark);">
+        Dr. <span class="gradient-text">{{ user.first_name }}</span>'s Dashboard 👨‍⚕️
+      </h2>
+      <p style="color:var(--text-light);margin:0;">
+        {% if profile.is_verified %}
+          <span class="status-pill verified"><i class="bi bi-patch-check-fill me-1"></i>Verified Doctor</span>
+        {% elif profile.verification_status == 'pending' %}
+          <span class="status-pill pending"><i class="bi bi-hourglass-split me-1"></i>Verification Pending</span>
+        {% else %}
+          <span class="status-pill rejected"><i class="bi bi-x-circle-fill me-1"></i>Verification Rejected</span>
+        {% endif %}
+      </p>
+    </div>
+    <a href="{% url 'doctors:detail' profile.pk %}" class="btn btn-hfy" {% if not profile.is_verified %}style="pointer-events:none;opacity:0.5;"{% endif %}>
+      <i class="bi bi-eye"></i> View Public Profile
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <!-- LEFT: Profile Form -->
+    <div class="col-lg-7">
+      <div class="hfy-card">
+        <div class="card-head">
+          <h5><i class="bi bi-person-badge me-2"></i>Setup Your Profile</h5>
+          <p>Complete your profile so patients can find you easily.</p>
+        </div>
+        <div class="p-4">
+          <form method="post" action="{% url 'doctors:dashboard' %}">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Specialty</label>
+                {{ form.specialty }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Qualification</label>
+                {{ form.qualification }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Experience (Years)</label>
+                {{ form.experience_years }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Consultation Fee (PKR)</label>
+                {{ form.consultation_fee }}
+              </div>
+              <div class="col-12">
+                <label class="form-label">Clinic Name</label>
+                {{ form.clinic_name }}
+              </div>
+              <div class="col-12">
+                <label class="form-label">Clinic Address</label>
+                {{ form.clinic_address }}
+              </div>
+              <div class="col-12">
+                <label class="form-label">About You</label>
+                {{ form.bio }}
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  {{ form.is_available_today }}
+                  <label class="form-check-label ms-2" for="id_available_today">
+                    <strong>Available Today</strong> — Patients can see you as available
+                  </label>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-hfy mt-3"><i class="bi bi-save"></i> Save Profile</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Availability + Quick Stats -->
+    <div class="col-lg-5">
+      <!-- Availability -->
+      <div class="hfy-card mb-3">
+        <div class="card-head">
+          <h5><i class="bi bi-clock me-2"></i>Weekly Availability</h5>
+          <p>Set your available days and hours.</p>
+        </div>
+        <div class="p-3">
+          {% if availability %}
+          <div class="mb-3">
+            {% for slot in availability %}
+            <div class="avail-row {% if not slot.is_available %}avail-off{% endif %}">
+              <span class="avail-day-name">{{ slot.get_day_of_week_display }}</span>
+              <span class="avail-time-val">{{ slot.start_time|time:"g:i A" }} – {{ slot.end_time|time:"g:i A" }}</span>
+              <span class="{% if slot.is_available %}avail-dot-on{% else %}avail-dot-off{% endif %}"></span>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <!-- Add/Edit Slot -->
+          <form method="post" action="{% url 'doctors:save_availability' %}">
+            {% csrf_token %}
+            <div class="row g-2">
+              <div class="col-12">
+                <select name="day_of_week" class="form-control" required>
+                  <option value="">Select Day</option>
+                  {% for val, label in form.fields.items %}{% endfor %}
+                  <option value="monday">Monday</option>
+                  <option value="tuesday">Tuesday</option>
+                  <option value="wednesday">Wednesday</option>
+                  <option value="thursday">Thursday</option>
+                  <option value="friday">Friday</option>
+                  <option value="saturday">Saturday</option>
+                  <option value="sunday">Sunday</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label style="font-size:0.8rem;font-weight:600;">Start Time</label>
+                <input type="time" name="start_time" class="form-control" required value="09:00">
+              </div>
+              <div class="col-6">
+                <label style="font-size:0.8rem;font-weight:600;">End Time</label>
+                <input type="time" name="end_time" class="form-control" required value="17:00">
+              </div>
+              <div class="col-6">
+                <label style="font-size:0.8rem;font-weight:600;">Max Patients</label>
+                <input type="number" name="max_appointments" class="form-control" value="10" min="1">
+              </div>
+              <div class="col-6 d-flex align-items-end">
+                <div class="form-check">
+                  <input type="checkbox" name="is_available" class="form-check-input" checked id="isAvailCheck">
+                  <label class="form-check-label" for="isAvailCheck" style="font-size:0.85rem;">Available</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-hfy w-100"><i class="bi bi-plus-circle"></i> Save Slot</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Quick Info -->
+      <div class="hfy-card">
+        <div class="card-head"><h5><i class="bi bi-info-circle me-2"></i>Account Info</h5><p>Your account details</p></div>
+        <div class="p-3">
+          <div class="info-row"><span>Username</span><strong>{{ user.username }}</strong></div>
+          <div class="info-row"><span>Email</span><strong>{{ user.email|default:"Not set" }}</strong></div>
+          <div class="info-row"><span>Phone</span><strong>{{ user.phone|default:"Not set" }}</strong></div>
+          <div class="info-row"><span>City</span><strong>{{ user.city }}</strong></div>
+          <a href="{% url 'accounts:profile' %}" class="btn btn-hfy w-100 mt-2"><i class="bi bi-person-circle"></i> Edit Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.dash-header { display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+.status-pill { display:inline-flex;align-items:center;padding:0.35rem 0.9rem;border-radius:50px;font-size:0.8rem;font-weight:600; }
+.verified { background:#E8F5E9;color:#2E7D32; }
+.pending { background:#FFF8E1;color:#F57F17; }
+.rejected { background:#FFEBEE;color:#C62828; }
+.card-head { padding:1.25rem 1.5rem;border-bottom:1px solid var(--border); }
+.card-head h5 { font-weight:700;margin-bottom:0.2rem;color:var(--dark); }
+.card-head p { font-size:0.85rem;color:var(--text-light);margin:0; }
+.avail-row { display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.875rem; }
+.avail-row:last-child { border-bottom:none; }
+.avail-off { opacity:0.5; }
+.avail-day-name { font-weight:600;color:var(--dark);width:90px;flex-shrink:0; }
+.avail-time-val { flex:1;color:var(--text-light); }
+.avail-dot-on,.avail-dot-off { width:8px;height:8px;border-radius:50%;flex-shrink:0; }
+.avail-dot-on { background:var(--success); }
+.avail-dot-off { background:var(--danger); }
+.info-row { display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.875rem; }
+.info-row:last-child { border-bottom:none; }
+.info-row span { color:var(--text-light); }
+</style>
+{% endblock %}

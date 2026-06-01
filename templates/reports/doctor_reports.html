@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Uploaded Reports — Healthify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 style="font-weight:800;color:var(--dark);">Uploaded <span class="gradient-text">Reports</span> 📋</h2>
+      <p style="color:var(--text-light);margin:0;">Manage all reports you have uploaded for patients.</p>
+    </div>
+    <a href="{% url 'reports:upload' %}" class="btn btn-hfy">
+      <i class="bi bi-cloud-upload me-1"></i> Upload New Report
+    </a>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="status-tabs mb-4">
+    <a href="{% url 'reports:doctor_reports' %}" class="status-tab {% if not type_filter %}active{% endif %}">All</a>
+    {% for val, label in report_types %}
+    <a href="?type={{ val }}" class="status-tab {% if type_filter == val %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if reports %}
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="rpt-table">
+        <thead>
+          <tr>
+            <th>Report</th>
+            <th>Patient</th>
+            <th>Type</th>
+            <th>Visible</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for report in reports %}
+          <tr>
+            <td>
+              <div class="rpt-title-cell">
+                <span class="rpt-file-icon">{{ report.file_icon }}</span>
+                <div>
+                  <div style="font-weight:700;font-size:0.875rem;color:var(--dark);">{{ report.title }}</div>
+                  <div style="font-size:0.75rem;color:var(--text-light);">{{ report.file_extension }} file</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:600;font-size:0.875rem;">{{ report.patient.get_full_name|default:report.patient.username }}</div>
+              <div style="font-size:0.75rem;color:var(--text-light);">{{ report.patient.phone|default:"—" }}</div>
+            </td>
+            <td>
+              <span class="rpt-type-pill">{{ report.get_report_type_display }}</span>
+            </td>
+            <td>
+              {% if report.is_visible_to_patient %}
+              <span class="vis-badge vis-yes">🟢 Yes</span>
+              {% else %}
+              <span class="vis-badge vis-no">🔴 Hidden</span>
+              {% endif %}
+            </td>
+            <td style="font-size:0.82rem;color:var(--text-light);">{{ report.created_at|date:"M d, Y" }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="{% url 'reports:detail' report.pk %}" class="btn-tbl-sm btn-view-sm">
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a href="{{ report.report_file.url }}" class="btn-tbl-sm btn-dl-sm" download target="_blank">
+                  <i class="bi bi-download"></i>
+                </a>
+                <a href="{% url 'reports:delete' report.pk %}" class="btn-tbl-sm btn-del-sm">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="empty-state text-center py-5">
+    <div style="font-size:4rem;margin-bottom:1rem;">📤</div>
+    <h4 style="font-weight:700;">No Reports Uploaded Yet</h4>
+    <p style="color:var(--text-light);">Upload your first medical report for a patient.</p>
+    <a href="{% url 'reports:upload' %}" class="btn btn-hfy mt-2">
+      <i class="bi bi-cloud-upload me-1"></i> Upload Report
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.status-tabs { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.status-tab { padding:0.4rem 1rem; border-radius:50px; font-size:0.85rem; font-weight:600; text-decoration:none; color:var(--text-light); background:white; border:2px solid var(--border); transition:var(--transition); }
+.status-tab:hover { border-color:var(--primary); color:var(--primary); }
+.status-tab.active { background:var(--primary); color:white; border-color:var(--primary); }
+.table-card { background:white; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); overflow:hidden; }
+.rpt-table { width:100%; border-collapse:collapse; }
+.rpt-table thead { background:linear-gradient(135deg,var(--primary),var(--primary-light)); }
+.rpt-table thead th { color:white; padding:1rem; font-size:0.85rem; font-weight:600; white-space:nowrap; }
+.rpt-table tbody tr { border-bottom:1px solid var(--border); transition:background 0.2s; }
+.rpt-table tbody tr:hover { background:#F7FAFC; }
+.rpt-table tbody tr:last-child { border-bottom:none; }
+.rpt-table td { padding:0.85rem 1rem; vertical-align:middle; }
+.rpt-title-cell { display:flex; align-items:center; gap:0.6rem; }
+.rpt-file-icon { font-size:1.5rem; }
+.rpt-type-pill { background:#E3F2FD; color:#1565C0; padding:0.25rem 0.7rem; border-radius:50px; font-size:0.75rem; font-weight:600; }
+.vis-badge { padding:0.25rem 0.6rem; border-radius:50px; font-size:0.75rem; font-weight:600; }
+.vis-yes { background:#E8F5E9; color:#2E7D32; }
+.vis-no { background:#FFEBEE; color:#C62828; }
+.btn-tbl-sm { width:32px; height:32px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-size:0.9rem; text-decoration:none; transition:var(--transition); }
+.btn-view-sm { background:#E3F2FD; color:#1565C0; }
+.btn-view-sm:hover { background:#1565C0; color:white; }
+.btn-dl-sm { background:#E8F5E9; color:#2E7D32; }
+.btn-dl-sm:hover { background:#2E7D32; color:white; }
+.btn-del-sm { background:#FFEBEE; color:#C62828; }
+.btn-del-sm:hover { background:#C62828; color:white; }
+</style>
+{% endblock %}

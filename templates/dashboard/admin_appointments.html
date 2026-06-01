@@ -1,0 +1,145 @@
+{% extends 'dashboard/admin_base.html' %}
+{% block title %}All Appointments{% endblock %}
+{% block page_title %}Appointments{% endblock %}
+{% block breadcrumb %}Appointments{% endblock %}
+
+{% block content %}
+
+<div class="ap-section">
+  <div class="ap-section-head">
+    <h6><i class="bi bi-calendar-check me-2 text-primary"></i>All Appointments</h6>
+    <span class="chip chip-gray">{{ appts|length }} Total</span>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="ap-filter">
+    <form method="get" class="d-flex align-items-center gap-2 flex-wrap" style="width:100%;">
+      <i class="bi bi-search" style="color:#475569;"></i>
+      <input type="text" name="q" value="{{ q }}"
+             placeholder="Search patient or doctor…" style="flex:1;min-width:180px;">
+      <select name="status">
+        <option value="">All Status</option>
+        <option value="pending"   {% if status == 'pending'   %}selected{% endif %}>⏳ Pending</option>
+        <option value="confirmed" {% if status == 'confirmed' %}selected{% endif %}>✅ Confirmed</option>
+        <option value="completed" {% if status == 'completed' %}selected{% endif %}>🏁 Completed</option>
+        <option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>❌ Cancelled</option>
+        <option value="no_show"   {% if status == 'no_show'   %}selected{% endif %}>👻 No Show</option>
+      </select>
+      <button type="submit" class="btn-ap btn-ap-primary btn-ap-sm">Filter</button>
+      {% if q or status %}
+      <a href="{% url 'dashboard:admin_appointments' %}"
+         class="btn-ap btn-ap-sm"
+         style="background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);">
+        Clear
+      </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="ap-section-body">
+    <div style="overflow-x:auto;">
+      <table class="ap-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date & Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in appts %}
+          <tr>
+            <td style="color:#334155;">{{ forloop.counter }}</td>
+
+            <!-- Patient -->
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="av-sm">{{ a.patient.first_name|first|upper }}</div>
+                <div>
+                  <div style="font-weight:600;font-size:.87rem;color:#e2e8f0;">
+                    {{ a.patient.full_name }}
+                  </div>
+                  <small style="color:#475569;">{{ a.patient.email }}</small>
+                </div>
+              </div>
+            </td>
+
+            <!-- Doctor -->
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="av-sm" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
+                  {{ a.doctor.full_name|first|upper }}
+                </div>
+                <div>
+                  <div style="font-weight:500;font-size:.87rem;color:#e2e8f0;">
+                    Dr. {{ a.doctor.full_name }}
+                  </div>
+                  <small style="color:#475569;">{{ a.doctor.specialization }}</small>
+                </div>
+              </div>
+            </td>
+
+            <!-- Date -->
+            <td>
+              <div style="font-weight:600;color:#e2e8f0;font-size:.87rem;">
+                {{ a.appointment_date|date:"d M Y" }}
+              </div>
+              <small style="color:#64748b;">{{ a.appointment_time|time:"h:i A" }}</small>
+            </td>
+
+            <!-- Reason -->
+            <td style="max-width:160px;">
+              <span style="color:#94a3b8;font-size:.82rem;">
+                {{ a.reason|default:"—"|truncatechars:40 }}
+              </span>
+            </td>
+
+            <!-- Status -->
+            <td>
+              {% if a.status == 'pending' %}
+                <span class="chip chip-warning">⏳ Pending</span>
+              {% elif a.status == 'confirmed' %}
+                <span class="chip chip-primary">✅ Confirmed</span>
+              {% elif a.status == 'completed' %}
+                <span class="chip chip-success">🏁 Completed</span>
+              {% elif a.status == 'cancelled' %}
+                <span class="chip chip-danger">❌ Cancelled</span>
+              {% else %}
+                <span class="chip chip-gray">👻 No Show</span>
+              {% endif %}
+            </td>
+
+            <!-- Payment Status -->
+            <td>
+              {% if a.payment_status == 'paid' %}
+                <span class="chip chip-success">💰 Paid</span>
+              {% elif a.payment_status == 'refunded' %}
+                <span class="chip chip-purple">↩ Refunded</span>
+              {% else %}
+                <span class="chip chip-warning">💸 Unpaid</span>
+              {% endif %}
+            </td>
+
+            <!-- Fee -->
+            <td style="color:#34d399;font-weight:700;">
+              PKR {{ a.doctor.consultation_fee }}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" style="text-align:center;padding:40px;color:#475569;">
+              No appointments found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

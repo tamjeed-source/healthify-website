@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% block title %}Verify OTP — Healthify{% endblock %}
+
+{% block content %}
+<div class="otp-page-wrap">
+  <div class="otp-card">
+
+    <div class="otp-icon">📩</div>
+    <h2 class="otp-title">Check Your Email</h2>
+    <p class="otp-sub">
+      We sent a 6-digit OTP to<br>
+      <strong style="color:#0077b6;">{{ email }}</strong><br>
+      <small>Valid for 10 minutes</small>
+    </p>
+
+    {% for msg in messages %}
+    <div class="otp-alert otp-alert-{{ msg.tags }}">{{ msg }}</div>
+    {% endfor %}
+
+    <form method="post" class="otp-form" id="otpForm">
+      {% csrf_token %}
+
+      <!-- 6 individual OTP boxes -->
+      <div class="otp-boxes" id="otpBoxes">
+        {% for i in "123456" %}
+        <input type="text" maxlength="1" class="otp-box" data-index="{{ forloop.counter0 }}"
+               inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+        {% endfor %}
+      </div>
+
+      <!-- Hidden actual input -->
+      <input type="hidden" name="otp" id="otpHidden" />
+
+      <button type="submit" class="otp-btn" id="verifyBtn">
+        <span id="btnText">Verify OTP ✅</span>
+        <span id="btnLoad" style="display:none;">Verifying… ⏳</span>
+      </button>
+    </form>
+
+    <!-- Countdown timer -->
+    <div class="otp-timer" id="timerWrap">
+      OTP expires in <span id="countdown" style="color:#ef4444;font-weight:700;">10:00</span>
+    </div>
+
+    <div class="otp-footer-links">
+      <a href="{% url 'accounts:forgot_password' %}">🔄 Resend OTP</a>
+      &nbsp;·&nbsp;
+      <a href="{% url 'accounts:login' %}">← Back to Login</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.otp-page-wrap {
+  min-height: 80vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #EBF8FF, #E3F2FD);
+  padding: 2rem 1rem;
+}
+.otp-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,119,182,0.12);
+  padding: 2.5rem 2rem;
+  width: 100%; max-width: 440px;
+  text-align: center;
+  animation: slideUp 0.5s ease;
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.otp-icon {
+  font-size: 3rem; width:80px; height:80px;
+  background: linear-gradient(135deg,#EBF8FF,#BFDBFE);
+  border-radius: 50%;
+  display: flex; align-items:center; justify-content:center;
+  margin: 0 auto 1rem;
+  animation: bounce 1s ease infinite alternate;
+}
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+.otp-title { font-size:1.6rem; font-weight:800; color:#0f172a; margin:0 0 0.4rem; }
+.otp-sub   { color:#64748b; font-size:0.9rem; margin-bottom:1.5rem; line-height:1.6; }
+
+.otp-alert { padding:.75rem 1rem; border-radius:10px; font-size:.875rem; font-weight:600; margin-bottom:1rem; }
+.otp-alert-error   { background:#FEE2E2; color:#991B1B; border:1px solid #FECACA; }
+.otp-alert-success { background:#D1FAE5; color:#065F46; border:1px solid #A7F3D0; }
+
+/* OTP Boxes */
+.otp-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.otp-box {
+  width: 52px; height: 56px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: #0077b6;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+  background: #f8fafc;
+}
+.otp-box:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 0 3px rgba(0,119,182,0.15);
+  transform: scale(1.08);
+  background: white;
+}
+.otp-box.filled { border-color: #0077b6; background: #EBF8FF; }
+
+.otp-btn {
+  width: 100%;
+  background: linear-gradient(135deg,#0077b6,#48cae4);
+  color: white; border: none;
+  border-radius: 12px; padding: 0.85rem;
+  font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.otp-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,119,182,0.35); }
+.otp-btn:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
+
+.otp-timer { margin-top:1.2rem; font-size:.875rem; color:#64748b; }
+.otp-footer-links { margin-top:1.2rem; font-size:.875rem; }
+.otp-footer-links a { color:#0077b6; font-weight:600; text-decoration:none; }
+.otp-footer-links a:hover { text-decoration:underline; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── OTP box auto-advance ──
+const boxes = document.querySelectorAll('.otp-box');
+const hidden = document.getElementById('otpHidden');
+
+boxes.forEach((box, i) => {
+  box.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g,'');
+    if (this.value && i < boxes.length - 1) boxes[i+1].focus();
+    updateHidden();
+    this.classList.toggle('filled', this.value !== '');
+  });
+  box.addEventListener('keydown', function(e) {
+    if (e.key === 'Backspace' && !this.value && i > 0) boxes[i-1].focus();
+  });
+  box.addEventListener('paste', function(e) {
+    e.preventDefault();
+    const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+    paste.split('').forEach((ch, idx) => {
+      if (boxes[idx]) { boxes[idx].value = ch; boxes[idx].classList.add('filled'); }
+    });
+    updateHidden();
+    if (boxes[paste.length]) boxes[paste.length].focus();
+  });
+});
+
+function updateHidden() {
+  hidden.value = Array.from(boxes).map(b => b.value).join('');
+}
+
+document.getElementById('otpForm').addEventListener('submit', function(e) {
+  if (hidden.value.length < 6) { e.preventDefault(); alert('Please enter all 6 digits.'); return; }
+  document.getElementById('btnText').style.display = 'none';
+  document.getElementById('btnLoad').style.display = 'inline';
+  document.getElementById('verifyBtn').disabled = true;
+});
+
+// ── Countdown 10:00 ──
+var secs = 600;
+var timer = setInterval(function() {
+  secs--;
+  if (secs <= 0) { clearInterval(timer); document.getElementById('timerWrap').innerHTML = '<span style="color:#ef4444;">OTP expired. <a href="{% url "accounts:forgot_password" %}">Resend</a></span>'; return; }
+  var m = Math.floor(secs/60), s = secs % 60;
+  document.getElementById('countdown').textContent = m + ':' + (s < 10 ? '0'+s : s);
+}, 1000);
+</script>
+{% endblock %}

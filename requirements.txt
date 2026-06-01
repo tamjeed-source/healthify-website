@@ -1,0 +1,9 @@
+Django>=4.2,<5.0
+psycopg2-binary==2.9.9
+Pillow==10.3.0
+stripe==8.9.0
+django-crispy-forms==2.1
+crispy-bootstrap5==2024.2
+python-decouple==3.8
+whitenoise==6.7.0
+django-extensions==3.2.3

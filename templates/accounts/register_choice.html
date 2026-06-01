@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Register — Healthify{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-bg"><div class="auth-shape s1"></div><div class="auth-shape s2"></div></div>
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-auth">
+      <div class="col-xl-8 col-lg-9">
+        <div class="text-center mb-4 animate-up">
+          <div style="font-size:3rem;">🏥</div>
+          <h2 style="font-weight:800;color:var(--dark);">Join <span class="gradient-text">Healthify</span></h2>
+          <p style="color:var(--text-light);">Choose how you want to register</p>
+        </div>
+
+        <div class="row g-4 animate-up-delay">
+          <!-- Patient Card -->
+          <div class="col-md-6">
+            <a href="{% url 'accounts:register_patient' %}" class="role-card">
+              <div class="role-icon">🧑‍🦱</div>
+              <h4>I'm a Patient</h4>
+              <p>Book appointments, check symptoms, and manage your health records.</p>
+              <ul class="role-features">
+                <li><i class="bi bi-check-circle-fill"></i> Book Appointments</li>
+                <li><i class="bi bi-check-circle-fill"></i> Symptom Checker</li>
+                <li><i class="bi bi-check-circle-fill"></i> View Medical Reports</li>
+                <li><i class="bi bi-check-circle-fill"></i> Online Payments</li>
+              </ul>
+              <div class="role-btn">Register as Patient <i class="bi bi-arrow-right"></i></div>
+            </a>
+          </div>
+
+          <!-- Doctor Card -->
+          <div class="col-md-6">
+            <a href="{% url 'accounts:register_doctor' %}" class="role-card role-card-doctor">
+              <div class="role-icon">👨‍⚕️</div>
+              <h4>I'm a Doctor</h4>
+              <p>Manage your schedule, connect with patients, and upload reports.</p>
+              <ul class="role-features">
+                <li><i class="bi bi-check-circle-fill"></i> Manage Appointments</li>
+                <li><i class="bi bi-check-circle-fill"></i> Patient Management</li>
+                <li><i class="bi bi-check-circle-fill"></i> Upload Reports</li>
+                <li><i class="bi bi-check-circle-fill"></i> Set Availability</li>
+              </ul>
+              <div class="role-btn">Register as Doctor <i class="bi bi-arrow-right"></i></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <p class="text-muted" style="font-size:0.9rem;">Already have an account? <a href="{% url 'accounts:login' %}" class="fw-600" style="color:var(--primary);">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.auth-section { position:relative; background:linear-gradient(135deg,#EBF8FF,#F0FFFE); min-height:100vh; padding:3rem 0; overflow:hidden; }
+.auth-bg { position:absolute; inset:0; pointer-events:none; }
+.auth-shape { position:absolute; border-radius:50%; background:rgba(0,119,182,0.06); }
+.s1 { width:450px; height:450px; top:-150px; right:-100px; }
+.s2 { width:300px; height:300px; bottom:-100px; left:-80px; }
+.min-vh-auth { min-height:calc(100vh - 80px); }
+
+.role-card {
+  display:block; background:white; border-radius:20px; padding:2rem;
+  border:2px solid var(--border); box-shadow:var(--shadow);
+  text-decoration:none; color:var(--text);
+  transition:var(--transition); height:100%;
+}
+.role-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:var(--primary); color:var(--text); }
+.role-card-doctor:hover { border-color:var(--primary-light); }
+.role-icon { font-size:3.5rem; margin-bottom:1rem; }
+.role-card h4 { font-weight:800; color:var(--dark); margin-bottom:0.5rem; font-size:1.4rem; }
+.role-card p { color:var(--text-light); font-size:0.9rem; margin-bottom:1.25rem; }
+.role-features { list-style:none; padding:0; margin-bottom:1.5rem; }
+.role-features li { display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; font-weight:500; margin-bottom:0.5rem; color:var(--text); }
+.role-features li i { color:var(--success); }
+.role-btn {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  color:white; padding:0.65rem 1.5rem; border-radius:50px;
+  font-weight:600; font-size:0.9rem; transition:var(--transition);
+}
+.role-card:hover .role-btn { box-shadow:0 6px 20px rgba(0,119,182,0.3); }
+</style>
+{% endblock %}

@@ -1,0 +1,1869 @@
+[
+{
+  "model": "sessions.session",
+  "pk": "1jxsvi6eklvwyofhvntrblg7pg0iiwdb",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAURO_C2hC-QAGX7nsGAv-DVA0kpV0Z764kXehuMu_NvJgP-1b83tPqF2IXBuz028WAj1QHoHuot8ax1W1dIh8KP2jnc6P0vB7u30EJvXzX1qgskj27AAosaQKjpUXSlkQEkR1qo0eEKQgQU87gMipEmaxQJNn7A8gvN2o:1wNqIG:BZjdsfNkNOVTETWydgl03UEdsp1gdP0TK2Hz3zwyW_s",
+    "expire_date": "2026-05-29T11:01:24.889Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "o7nuaq2ifbcwsqvvh2wfi35gmeddv1jy",
+  "fields": {
+    "session_data": "e30:1wM22k:gj7XITGSh5ksenih55Yttd_SvA_guQqdAgWTw8quDEE",
+    "expire_date": "2026-05-24T11:09:54.900Z"
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$ZlxA0Ss171RS4GphUj1vcu$7cytMJ6YJczPBe6RavP2uVDsHdofqUkiWqxzJK4c2mo=",
+    "last_login": "2026-05-15T11:01:24.885Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "Admin",
+    "last_name": "Healthify",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-07T05:19:09.175Z",
+    "email": "admin@healthify.pk",
+    "user_type": "admin",
+    "phone": null,
+    "profile_picture": "",
+    "city": "Kharian",
+    "date_of_birth": null,
+    "gender": null,
+    "is_verified": false,
+    "created_at": "2026-05-07T05:19:09.875Z",
+    "updated_at": "2026-05-07T05:19:09.875Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$5SPPG14ryNJ6U1vEzNr4zy$LfZ6kHVlgAUcwYjlyhMdI2c5rsgCslDrQnfsJ9bkYCQ=",
+    "last_login": "2026-05-09T11:23:39Z",
+    "is_superuser": false,
+    "username": "dr_ahmed",
+    "first_name": "Ahmed",
+    "last_name": "Raza",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-07T05:52:40Z",
+    "email": "dr_ahmed@healthify.pk",
+    "user_type": "doctor",
+    "phone": null,
+    "profile_picture": "profile_pics/doctor4.jpeg",
+    "city": "Kharian",
+    "date_of_birth": null,
+    "gender": null,
+    "is_verified": true,
+    "created_at": "2026-05-07T05:52:40.258Z",
+    "updated_at": "2026-05-13T15:06:52.197Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$34373IUjmDS8QcpPFenltC$ultperYK02TLUc05gGXcCEPgjlVgaFOYJoeKbuyFnqE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "dr_fatima",
+    "first_name": "Fatima",
+    "last_name": "Malik",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-07T05:52:41Z",
+    "email": "dr_fatima@healthify.pk",
+    "user_type": "doctor",
+    "phone": null,
+    "profile_picture": "profile_pics/fatima.jpeg",
+    "city": "Kharian",
+    "date_of_birth": null,
+    "gender": null,
+    "is_verified": true,
+    "created_at": "2026-05-07T05:52:41.062Z",
+    "updated_at": "2026-05-13T15:06:36.362Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$13UiFdqSJGg1n8D1NyA3t7$aa8FErZJ/eST5bwBAID3EhJCy5J/cd5nNH0BEELWTPE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "dr_ali",
+    "first_name": "Ali",
+    "last_name": "Hassan",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-07T05:52:41Z",
+    "email": "dr_ali@healthify.pk",
+    "user_type": "doctor",
+    "phone": null,
+    "profile_picture": "profile_pics/doctor3.jpeg",
+    "city": "Kharian",
+    "date_of_birth": null,
+    "gender": null,
+    "is_verified": true,
+    "created_at": "2026-05-07T05:52:41.927Z",
+    "updated_at": "2026-05-13T15:06:18.611Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$Ejxe9NJ6SmoEbG1xYzjZ5u$yqW56iqfAR0O5mLsW0ash4EVbzUrdUYV6aCcbwoaXGI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "dr_sara",
+    "first_name": "Sara",
+    "last_name": "Khan",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-07T05:52:42Z",
+    "email": "dr_sara@healthify.pk",
+    "user_type": "doctor",
+    "phone": null,
+    "profile_picture": "profile_pics/doctorsara.jpeg",
+    "city": "Kharian",
+    "date_of_birth": null,
+    "gender": null,
+    "is_verified": true,
+    "created_at": "2026-05-07T05:52:42.745Z",
+    "updated_at": "2026-05-13T15:05:47.333Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$rcZkLNXpHWnZum6Lu5I09q$VX58ZxVCDsHfgqvhBTGZtQsMXTIJepYSy0uQ2jaS5aw=",
+    "last_login": "2026-05-13T15:16:51.559Z",
+    "is_superuser": false,
+    "username": "Heart_Sepecilist",
+    "first_name": "Ghani",
+    "last_name": "Khan",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-10T10:00:50Z",
+    "email": "awaisghani442@gmail.com",
+    "user_type": "doctor",
+    "phone": "03159352386",
+    "profile_picture": "profile_pics/doctor_1.jpeg",
+    "city": "Kharian",
+    "date_of_birth": null,
+    "gender": "male",
+    "is_verified": true,
+    "created_at": "2026-05-10T10:00:51.983Z",
+    "updated_at": "2026-05-13T15:04:42.370Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$bu3Ipzj4U4TcQTefOgTn1a$uF3Ogdaqz4g7ut7OarJP6nTd7jcEJFXE37EiZ065DoA=",
+    "last_login": "2026-05-10T11:32:17.038Z",
+    "is_superuser": false,
+    "username": "Hubaib_khan",
+    "first_name": "Hubaib",
+    "last_name": "khan",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-10T11:24:27.148Z",
+    "email": "jonfahim296@gmail.com",
+    "user_type": "patient",
+    "phone": "030290341421",
+    "profile_picture": "",
+    "city": "Kharian",
+    "date_of_birth": "2000-02-23",
+    "gender": "male",
+    "is_verified": false,
+    "created_at": "2026-05-10T11:24:28.223Z",
+    "updated_at": "2026-05-10T11:24:28.223Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$fqvEYkVu9QIw85lwDWyqO3$RtVl+Mewnb+Eq2vo+HBdZ9h1hhMcRrWPZjWe6SOlVWM=",
+    "last_login": "2026-05-15T10:54:12.130Z",
+    "is_superuser": false,
+    "username": "Codewith_Ghani",
+    "first_name": "Abbas",
+    "last_name": "Ghani",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-15T10:54:10.863Z",
+    "email": "abbas23@gmail.com",
+    "user_type": "patient",
+    "phone": "03159352386",
+    "profile_picture": "",
+    "city": "Kharian",
+    "date_of_birth": "2000-04-02",
+    "gender": "male",
+    "is_verified": false,
+    "created_at": "2026-05-15T10:54:12.103Z",
+    "updated_at": "2026-05-15T10:54:12.103Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.passwordresetotp",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "awaisghani442@gmail.com"
+    ],
+    "otp": "644865",
+    "created_at": "2026-05-10T10:55:10.138Z",
+    "is_used": true
+  }
+},
+{
+  "model": "accounts.passwordresetotp",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "awaisghani442@gmail.com"
+    ],
+    "otp": "816308",
+    "created_at": "2026-05-10T11:06:50.299Z",
+    "is_used": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 1,
+  "fields": {
+    "name": "General Physician",
+    "icon": "🩺",
+    "description": "Common health issues and general consultations",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 2,
+  "fields": {
+    "name": "Cardiologist",
+    "icon": "❤️",
+    "description": "Heart and cardiovascular diseases",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 3,
+  "fields": {
+    "name": "Dermatologist",
+    "icon": "🫧",
+    "description": "Skin, hair and nail conditions",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 4,
+  "fields": {
+    "name": "Pediatrician",
+    "icon": "👶",
+    "description": "Healthcare for infants and children",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 5,
+  "fields": {
+    "name": "Orthopedic",
+    "icon": "🦴",
+    "description": "Bone, joint and muscle conditions",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 6,
+  "fields": {
+    "name": "ENT Specialist",
+    "icon": "👂",
+    "description": "Ear, nose and throat conditions",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 7,
+  "fields": {
+    "name": "Gynecologist",
+    "icon": "🌸",
+    "description": "Female reproductive health",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 8,
+  "fields": {
+    "name": "Neurologist",
+    "icon": "🧠",
+    "description": "Brain and nervous system disorders",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 9,
+  "fields": {
+    "name": "Ophthalmologist",
+    "icon": "👁️",
+    "description": "Eye care and vision problems",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.specialty",
+  "pk": 10,
+  "fields": {
+    "name": "Dentist",
+    "icon": "🦷",
+    "description": "Dental and oral health care",
+    "is_active": true
+  }
+},
+{
+  "model": "doctors.doctorprofile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "dr_ahmed@healthify.pk"
+    ],
+    "specialty": 1,
+    "qualification": "MBBS, FCPS",
+    "experience_years": 8,
+    "consultation_fee": "500.00",
+    "bio": "Dr. Ahmed Raza is an experienced General Physician with 8 years of practice in Kharian.",
+    "clinic_name": "Ahmed Medical Center",
+    "clinic_address": "Main Bazar, Kharian",
+    "verification_status": "verified",
+    "is_available_today": true,
+    "total_patients": 0,
+    "created_at": "2026-05-07T05:52:41.025Z",
+    "updated_at": "2026-05-07T05:52:41.025Z"
+  }
+},
+{
+  "model": "doctors.doctorprofile",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "dr_fatima@healthify.pk"
+    ],
+    "specialty": 2,
+    "qualification": "MBBS, FCPS",
+    "experience_years": 12,
+    "consultation_fee": "1500.00",
+    "bio": "Dr. Fatima Malik is an experienced Cardiologist with 12 years of practice in Kharian.",
+    "clinic_name": "Heart Care Clinic",
+    "clinic_address": "Hospital Road, Kharian",
+    "verification_status": "verified",
+    "is_available_today": true,
+    "total_patients": 0,
+    "created_at": "2026-05-07T05:52:41.896Z",
+    "updated_at": "2026-05-07T05:52:41.896Z"
+  }
+},
+{
+  "model": "doctors.doctorprofile",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "dr_ali@healthify.pk"
+    ],
+    "specialty": 4,
+    "qualification": "MBBS, FCPS",
+    "experience_years": 5,
+    "consultation_fee": "800.00",
+    "bio": "Dr. Ali Hassan is an experienced Pediatrician with 5 years of practice in Kharian.",
+    "clinic_name": "Kids Health Clinic",
+    "clinic_address": "New Town, Kharian",
+    "verification_status": "verified",
+    "is_available_today": true,
+    "total_patients": 0,
+    "created_at": "2026-05-07T05:52:42.716Z",
+    "updated_at": "2026-05-07T05:52:42.716Z"
+  }
+},
+{
+  "model": "doctors.doctorprofile",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "dr_sara@healthify.pk"
+    ],
+    "specialty": 3,
+    "qualification": "MBBS, FCPS",
+    "experience_years": 7,
+    "consultation_fee": "1000.00",
+    "bio": "Dr. Sara Khan is an experienced Dermatologist with 7 years of practice in Kharian.",
+    "clinic_name": "Skin & Care Center",
+    "clinic_address": "Civil Lines, Kharian",
+    "verification_status": "verified",
+    "is_available_today": true,
+    "total_patients": 0,
+    "created_at": "2026-05-07T05:52:43.606Z",
+    "updated_at": "2026-05-07T05:52:43.606Z"
+  }
+},
+{
+  "model": "doctors.doctorprofile",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "awaisghani442@gmail.com"
+    ],
+    "specialty": 5,
+    "qualification": "MBBS",
+    "experience_years": 3,
+    "consultation_fee": "1500.00",
+    "bio": "this is for testing",
+    "clinic_name": "Zubair_medicous",
+    "clinic_address": "near chowk",
+    "verification_status": "verified",
+    "is_available_today": true,
+    "total_patients": 0,
+    "created_at": "2026-05-10T10:00:52.140Z",
+    "updated_at": "2026-05-10T10:06:19.857Z"
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 1,
+  "fields": {
+    "doctor": 1,
+    "day_of_week": "monday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 2,
+  "fields": {
+    "doctor": 1,
+    "day_of_week": "tuesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 3,
+  "fields": {
+    "doctor": 1,
+    "day_of_week": "wednesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 4,
+  "fields": {
+    "doctor": 1,
+    "day_of_week": "thursday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 5,
+  "fields": {
+    "doctor": 1,
+    "day_of_week": "friday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 6,
+  "fields": {
+    "doctor": 2,
+    "day_of_week": "monday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 7,
+  "fields": {
+    "doctor": 2,
+    "day_of_week": "tuesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 8,
+  "fields": {
+    "doctor": 2,
+    "day_of_week": "wednesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 9,
+  "fields": {
+    "doctor": 2,
+    "day_of_week": "thursday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 10,
+  "fields": {
+    "doctor": 2,
+    "day_of_week": "friday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 11,
+  "fields": {
+    "doctor": 3,
+    "day_of_week": "monday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 12,
+  "fields": {
+    "doctor": 3,
+    "day_of_week": "tuesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 13,
+  "fields": {
+    "doctor": 3,
+    "day_of_week": "wednesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 14,
+  "fields": {
+    "doctor": 3,
+    "day_of_week": "thursday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 15,
+  "fields": {
+    "doctor": 3,
+    "day_of_week": "friday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 16,
+  "fields": {
+    "doctor": 4,
+    "day_of_week": "monday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 17,
+  "fields": {
+    "doctor": 4,
+    "day_of_week": "tuesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 18,
+  "fields": {
+    "doctor": 4,
+    "day_of_week": "wednesday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 19,
+  "fields": {
+    "doctor": 4,
+    "day_of_week": "thursday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 20,
+  "fields": {
+    "doctor": 4,
+    "day_of_week": "friday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctoravailability",
+  "pk": 21,
+  "fields": {
+    "doctor": 5,
+    "day_of_week": "monday",
+    "start_time": "09:00:00",
+    "end_time": "17:00:00",
+    "is_available": true,
+    "max_appointments": 10
+  }
+},
+{
+  "model": "doctors.doctorreview",
+  "pk": 2,
+  "fields": {
+    "doctor": 5,
+    "patient": [
+      "jonfahim296@gmail.com"
+    ],
+    "rating": 5,
+    "comment": "this very best doctor",
+    "created_at": "2026-05-10T11:43:23.935Z"
+  }
+},
+{
+  "model": "appointments.appointment",
+  "pk": 3,
+  "fields": {
+    "patient": [
+      "jonfahim296@gmail.com"
+    ],
+    "doctor": 5,
+    "appointment_date": "2026-05-11",
+    "appointment_time": "09:00:00",
+    "status": "confirmed",
+    "reason": "",
+    "notes": "",
+    "payment_status": "paid",
+    "consultation_fee": "1500.00",
+    "created_at": "2026-05-10T11:26:00.232Z",
+    "updated_at": "2026-05-10T11:31:37.925Z"
+  }
+},
+{
+  "model": "appointments.appointment",
+  "pk": 4,
+  "fields": {
+    "patient": [
+      "jonfahim296@gmail.com"
+    ],
+    "doctor": 4,
+    "appointment_date": "2026-05-12",
+    "appointment_time": "09:30:00",
+    "status": "pending",
+    "reason": "",
+    "notes": "",
+    "payment_status": "paid",
+    "consultation_fee": "1000.00",
+    "created_at": "2026-05-10T11:39:45.697Z",
+    "updated_at": "2026-05-10T11:39:45.697Z"
+  }
+},
+{
+  "model": "appointments.appointment",
+  "pk": 5,
+  "fields": {
+    "patient": [
+      "abbas23@gmail.com"
+    ],
+    "doctor": 1,
+    "appointment_date": "2026-06-17",
+    "appointment_time": "10:00:00",
+    "status": "pending",
+    "reason": "",
+    "notes": "",
+    "payment_status": "paid",
+    "consultation_fee": "500.00",
+    "created_at": "2026-05-15T10:56:15.882Z",
+    "updated_at": "2026-05-15T10:56:15.882Z"
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 1,
+  "fields": {
+    "name": "Common Cold",
+    "description": "",
+    "recommended_specialty": 1,
+    "severity": "mild",
+    "first_aid_tips": "Rest, drink fluids, take OTC cold medicine.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 2,
+  "fields": {
+    "name": "Flu (Influenza)",
+    "description": "",
+    "recommended_specialty": 1,
+    "severity": "moderate",
+    "first_aid_tips": "Rest, stay hydrated, take fever reducers.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 3,
+  "fields": {
+    "name": "Hypertension",
+    "description": "",
+    "recommended_specialty": 2,
+    "severity": "moderate",
+    "first_aid_tips": "Reduce salt intake, rest, monitor BP.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 4,
+  "fields": {
+    "name": "Heart Disease",
+    "description": "",
+    "recommended_specialty": 2,
+    "severity": "severe",
+    "first_aid_tips": "Seek emergency care immediately.",
+    "is_emergency": true
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 5,
+  "fields": {
+    "name": "Eczema",
+    "description": "",
+    "recommended_specialty": 3,
+    "severity": "mild",
+    "first_aid_tips": "Moisturize skin, avoid irritants.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 6,
+  "fields": {
+    "name": "Acne",
+    "description": "",
+    "recommended_specialty": 3,
+    "severity": "mild",
+    "first_aid_tips": "Clean face twice daily, avoid touching.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 7,
+  "fields": {
+    "name": "Ear Infection",
+    "description": "",
+    "recommended_specialty": 6,
+    "severity": "moderate",
+    "first_aid_tips": "Keep ear dry, see a doctor for drops.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 8,
+  "fields": {
+    "name": "Sinusitis",
+    "description": "",
+    "recommended_specialty": 6,
+    "severity": "moderate",
+    "first_aid_tips": "Steam inhalation, saline rinse.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 9,
+  "fields": {
+    "name": "Pink Eye",
+    "description": "",
+    "recommended_specialty": 9,
+    "severity": "mild",
+    "first_aid_tips": "Wash hands frequently, use eye drops.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 10,
+  "fields": {
+    "name": "Diabetes",
+    "description": "",
+    "recommended_specialty": 1,
+    "severity": "severe",
+    "first_aid_tips": "Monitor blood sugar, follow diet plan.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 11,
+  "fields": {
+    "name": "Migraine",
+    "description": "",
+    "recommended_specialty": 8,
+    "severity": "moderate",
+    "first_aid_tips": "Rest in dark room, stay hydrated.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 12,
+  "fields": {
+    "name": "Asthma",
+    "description": "",
+    "recommended_specialty": 1,
+    "severity": "severe",
+    "first_aid_tips": "Use inhaler, avoid triggers.",
+    "is_emergency": true
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 13,
+  "fields": {
+    "name": "Pneumonia",
+    "description": "",
+    "recommended_specialty": 1,
+    "severity": "severe",
+    "first_aid_tips": "Seek medical care immediately.",
+    "is_emergency": true
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 14,
+  "fields": {
+    "name": "Back Pain",
+    "description": "",
+    "recommended_specialty": 5,
+    "severity": "moderate",
+    "first_aid_tips": "Rest, apply heat/ice, gentle stretches.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 15,
+  "fields": {
+    "name": "Arthritis",
+    "description": "",
+    "recommended_specialty": 5,
+    "severity": "moderate",
+    "first_aid_tips": "Low-impact exercise, anti-inflammatory meds.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.disease",
+  "pk": 16,
+  "fields": {
+    "name": "Food Poisoning",
+    "description": "",
+    "recommended_specialty": 1,
+    "severity": "moderate",
+    "first_aid_tips": "Stay hydrated, eat bland foods, rest.",
+    "is_emergency": false
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 1,
+  "fields": {
+    "name": "Fever",
+    "description": "",
+    "body_part": "general",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 2,
+  "fields": {
+    "name": "Headache",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 3,
+  "fields": {
+    "name": "Sore Throat",
+    "description": "",
+    "body_part": "throat",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 4,
+  "fields": {
+    "name": "Runny Nose",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 5,
+  "fields": {
+    "name": "Cough",
+    "description": "",
+    "body_part": "chest",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 6,
+  "fields": {
+    "name": "Body Aches",
+    "description": "",
+    "body_part": "general",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 7,
+  "fields": {
+    "name": "Fatigue",
+    "description": "",
+    "body_part": "general",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 8,
+  "fields": {
+    "name": "Chest Pain",
+    "description": "",
+    "body_part": "chest",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 9,
+  "fields": {
+    "name": "Shortness of Breath",
+    "description": "",
+    "body_part": "chest",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 10,
+  "fields": {
+    "name": "Palpitations",
+    "description": "",
+    "body_part": "chest",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 11,
+  "fields": {
+    "name": "Skin Rash",
+    "description": "",
+    "body_part": "skin",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 12,
+  "fields": {
+    "name": "Itching",
+    "description": "",
+    "body_part": "skin",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 13,
+  "fields": {
+    "name": "Dry Skin",
+    "description": "",
+    "body_part": "skin",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 14,
+  "fields": {
+    "name": "Ear Pain",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 15,
+  "fields": {
+    "name": "Hearing Loss",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 16,
+  "fields": {
+    "name": "Nasal Congestion",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 17,
+  "fields": {
+    "name": "Facial Pain",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 18,
+  "fields": {
+    "name": "Red Eyes",
+    "description": "",
+    "body_part": "eyes",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 19,
+  "fields": {
+    "name": "Eye Discharge",
+    "description": "",
+    "body_part": "eyes",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 20,
+  "fields": {
+    "name": "Eye Itching",
+    "description": "",
+    "body_part": "eyes",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 21,
+  "fields": {
+    "name": "Excessive Thirst",
+    "description": "",
+    "body_part": "general",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 22,
+  "fields": {
+    "name": "Frequent Urination",
+    "description": "",
+    "body_part": "general",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 23,
+  "fields": {
+    "name": "Blurred Vision",
+    "description": "",
+    "body_part": "eyes",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 24,
+  "fields": {
+    "name": "Nausea",
+    "description": "",
+    "body_part": "abdomen",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 25,
+  "fields": {
+    "name": "Vomiting",
+    "description": "",
+    "body_part": "abdomen",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 26,
+  "fields": {
+    "name": "Diarrhea",
+    "description": "",
+    "body_part": "abdomen",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 27,
+  "fields": {
+    "name": "Abdominal Pain",
+    "description": "",
+    "body_part": "abdomen",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 28,
+  "fields": {
+    "name": "Back Pain",
+    "description": "",
+    "body_part": "limbs",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 29,
+  "fields": {
+    "name": "Joint Pain",
+    "description": "",
+    "body_part": "limbs",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 30,
+  "fields": {
+    "name": "Swollen Joints",
+    "description": "",
+    "body_part": "limbs",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 31,
+  "fields": {
+    "name": "Dizziness",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 32,
+  "fields": {
+    "name": "Sensitivity to Light",
+    "description": "",
+    "body_part": "head",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 33,
+  "fields": {
+    "name": "Wheezing",
+    "description": "",
+    "body_part": "chest",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 34,
+  "fields": {
+    "name": "High Blood Pressure",
+    "description": "",
+    "body_part": "general",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 35,
+  "fields": {
+    "name": "Pimples",
+    "description": "",
+    "body_part": "skin",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptom",
+  "pk": 36,
+  "fields": {
+    "name": "Oily Skin",
+    "description": "",
+    "body_part": "skin",
+    "is_active": true
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 1,
+  "fields": {
+    "symptom": 1,
+    "disease": 1,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 2,
+  "fields": {
+    "symptom": 4,
+    "disease": 1,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 3,
+  "fields": {
+    "symptom": 3,
+    "disease": 1,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 4,
+  "fields": {
+    "symptom": 5,
+    "disease": 1,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 5,
+  "fields": {
+    "symptom": 1,
+    "disease": 2,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 6,
+  "fields": {
+    "symptom": 6,
+    "disease": 2,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 7,
+  "fields": {
+    "symptom": 7,
+    "disease": 2,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 8,
+  "fields": {
+    "symptom": 2,
+    "disease": 2,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 9,
+  "fields": {
+    "symptom": 5,
+    "disease": 2,
+    "weight": 0.6
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 10,
+  "fields": {
+    "symptom": 34,
+    "disease": 3,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 11,
+  "fields": {
+    "symptom": 2,
+    "disease": 3,
+    "weight": 0.6
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 12,
+  "fields": {
+    "symptom": 31,
+    "disease": 3,
+    "weight": 0.5
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 13,
+  "fields": {
+    "symptom": 8,
+    "disease": 4,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 14,
+  "fields": {
+    "symptom": 10,
+    "disease": 4,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 15,
+  "fields": {
+    "symptom": 9,
+    "disease": 4,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 16,
+  "fields": {
+    "symptom": 7,
+    "disease": 4,
+    "weight": 0.5
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 17,
+  "fields": {
+    "symptom": 11,
+    "disease": 5,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 18,
+  "fields": {
+    "symptom": 12,
+    "disease": 5,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 19,
+  "fields": {
+    "symptom": 13,
+    "disease": 5,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 20,
+  "fields": {
+    "symptom": 35,
+    "disease": 6,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 21,
+  "fields": {
+    "symptom": 36,
+    "disease": 6,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 22,
+  "fields": {
+    "symptom": 11,
+    "disease": 6,
+    "weight": 0.5
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 23,
+  "fields": {
+    "symptom": 14,
+    "disease": 7,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 24,
+  "fields": {
+    "symptom": 15,
+    "disease": 7,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 25,
+  "fields": {
+    "symptom": 1,
+    "disease": 7,
+    "weight": 0.5
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 26,
+  "fields": {
+    "symptom": 16,
+    "disease": 8,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 27,
+  "fields": {
+    "symptom": 17,
+    "disease": 8,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 28,
+  "fields": {
+    "symptom": 2,
+    "disease": 8,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 29,
+  "fields": {
+    "symptom": 18,
+    "disease": 9,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 30,
+  "fields": {
+    "symptom": 19,
+    "disease": 9,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 31,
+  "fields": {
+    "symptom": 20,
+    "disease": 9,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 32,
+  "fields": {
+    "symptom": 21,
+    "disease": 10,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 33,
+  "fields": {
+    "symptom": 22,
+    "disease": 10,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 34,
+  "fields": {
+    "symptom": 7,
+    "disease": 10,
+    "weight": 0.6
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 35,
+  "fields": {
+    "symptom": 23,
+    "disease": 10,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 36,
+  "fields": {
+    "symptom": 2,
+    "disease": 11,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 37,
+  "fields": {
+    "symptom": 32,
+    "disease": 11,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 38,
+  "fields": {
+    "symptom": 24,
+    "disease": 11,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 39,
+  "fields": {
+    "symptom": 31,
+    "disease": 11,
+    "weight": 0.6
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 40,
+  "fields": {
+    "symptom": 33,
+    "disease": 12,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 41,
+  "fields": {
+    "symptom": 9,
+    "disease": 12,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 42,
+  "fields": {
+    "symptom": 5,
+    "disease": 12,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 43,
+  "fields": {
+    "symptom": 1,
+    "disease": 13,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 44,
+  "fields": {
+    "symptom": 5,
+    "disease": 13,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 45,
+  "fields": {
+    "symptom": 9,
+    "disease": 13,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 46,
+  "fields": {
+    "symptom": 8,
+    "disease": 13,
+    "weight": 0.7
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 47,
+  "fields": {
+    "symptom": 28,
+    "disease": 14,
+    "weight": 1.0
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 48,
+  "fields": {
+    "symptom": 29,
+    "disease": 15,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 49,
+  "fields": {
+    "symptom": 30,
+    "disease": 15,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 50,
+  "fields": {
+    "symptom": 24,
+    "disease": 16,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 51,
+  "fields": {
+    "symptom": 25,
+    "disease": 16,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 52,
+  "fields": {
+    "symptom": 26,
+    "disease": 16,
+    "weight": 0.9
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 53,
+  "fields": {
+    "symptom": 27,
+    "disease": 16,
+    "weight": 0.8
+  }
+},
+{
+  "model": "symptoms.symptomdisease",
+  "pk": 54,
+  "fields": {
+    "symptom": 1,
+    "disease": 16,
+    "weight": 0.6
+  }
+},
+{
+  "model": "payments.paymenttransaction",
+  "pk": 1,
+  "fields": {
+    "transaction_id": "dcf85671-96e4-48a5-86d2-c8ebe54eed74",
+    "appointment": 3,
+    "patient": [
+      "jonfahim296@gmail.com"
+    ],
+    "amount": "1500.00",
+    "method": "card",
+    "status": "success",
+    "card_last4": "1278",
+    "card_brand": "Card",
+    "paid_at": "2026-05-10T11:28:49.721Z",
+    "created_at": "2026-05-10T11:28:49.728Z"
+  }
+},
+{
+  "model": "payments.paymenttransaction",
+  "pk": 2,
+  "fields": {
+    "transaction_id": "5e9553d3-c6c2-49f1-8e3d-0a80e6ce8f3a",
+    "appointment": 4,
+    "patient": [
+      "jonfahim296@gmail.com"
+    ],
+    "amount": "1000.00",
+    "method": "easypaisa",
+    "status": "success",
+    "card_last4": "0000",
+    "card_brand": "Card",
+    "paid_at": "2026-05-10T11:42:29.282Z",
+    "created_at": "2026-05-10T11:42:29.293Z"
+  }
+},
+{
+  "model": "payments.paymenttransaction",
+  "pk": 3,
+  "fields": {
+    "transaction_id": "1652514e-a42e-41e7-81d4-07620fc31171",
+    "appointment": 5,
+    "patient": [
+      "abbas23@gmail.com"
+    ],
+    "amount": "500.00",
+    "method": "card",
+    "status": "success",
+    "card_last4": "1432",
+    "card_brand": "Card",
+    "paid_at": "2026-05-15T10:58:48.867Z",
+    "created_at": "2026-05-15T10:58:48.871Z"
+  }
+}
+]

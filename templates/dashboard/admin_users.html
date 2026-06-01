@@ -1,0 +1,159 @@
+{% extends 'dashboard/admin_base.html' %}
+{% block title %}User Management{% endblock %}
+{% block page_title %}User Management{% endblock %}
+{% block breadcrumb %}Users{% endblock %}
+
+{% block content %}
+
+<!-- ── Stats Row ── -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="stat-card">
+      <div class="stat-icon blue">👥</div>
+      <div class="stat-info">
+        <small>Total Users</small>
+        <h5>{{ users|length }}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="stat-card">
+      <div class="stat-icon green">🧑‍🤝‍🧑</div>
+      <div class="stat-info">
+        <small>Patients</small>
+        <h5>{% with c=0 %}{% for u in users %}{% if u.user_type == 'patient' %}{% with c=c|add:1 %}{% endwith %}{% endif %}{% endfor %}{{ users|length }}{% endwith %}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="stat-card">
+      <div class="stat-icon purple">👨‍⚕️</div>
+      <div class="stat-info">
+        <small>Doctors</small>
+        <h5>{{ users|length }}</h5>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Table ── -->
+<div class="ap-section">
+  <div class="ap-section-head">
+    <h6><i class="bi bi-people me-2 text-primary"></i>All Users</h6>
+    <a href="/admin/accounts/customuser/add/" class="btn-ap btn-ap-primary btn-ap-sm">
+      <i class="bi bi-plus-lg"></i> Add User
+    </a>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="ap-filter">
+    <form method="get" class="d-flex align-items-center gap-2 flex-wrap" style="width:100%;">
+      <i class="bi bi-search" style="color:#475569;"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search name, email…" style="flex:1;min-width:180px;">
+      <select name="role">
+        <option value="">All Roles</option>
+        <option value="patient"  {% if role == 'patient'  %}selected{% endif %}>Patients</option>
+        <option value="doctor"   {% if role == 'doctor'   %}selected{% endif %}>Doctors</option>
+        <option value="admin"    {% if role == 'admin'    %}selected{% endif %}>Admins</option>
+      </select>
+      <button type="submit" class="btn-ap btn-ap-primary btn-ap-sm">Filter</button>
+      {% if q or role %}
+      <a href="{% url 'dashboard:admin_users' %}" class="btn-ap btn-ap-sm"
+         style="background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);">
+        Clear
+      </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="ap-section-body">
+    <div style="overflow-x:auto;">
+      <table class="ap-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Role</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Status</th>
+            <th>Verified</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td style="color:#334155;">{{ forloop.counter }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                {% if u.profile_picture %}
+                  <img src="{{ u.profile_picture.url }}" alt=""
+                       style="width:34px;height:34px;border-radius:50%;object-fit:cover;">
+                {% else %}
+                  <div class="av-sm av-role-{% if u.user_type == 'doctor' %}doctor{% elif u.user_type == 'admin' %}admin{% else %}patient{% endif %}">
+                    {{ u.first_name|first|upper }}{{ u.last_name|first|upper }}
+                  </div>
+                {% endif %}
+                <div>
+                  <div style="font-weight:600;font-size:.88rem;color:#e2e8f0;">{{ u.full_name }}</div>
+                  <small style="color:#475569;">{{ u.email }}</small>
+                </div>
+              </div>
+            </td>
+            <td>
+              {% if u.user_type == 'patient' %}<span class="chip chip-primary">Patient</span>
+              {% elif u.user_type == 'doctor' %}<span class="chip chip-purple">Doctor</span>
+              {% else %}<span class="chip chip-danger">Admin</span>{% endif %}
+            </td>
+            <td style="color:#94a3b8;">{{ u.phone|default:"—" }}</td>
+            <td style="color:#94a3b8;">{{ u.city|default:"—" }}</td>
+            <td>
+              {% if u.is_active %}<span class="chip chip-success">Active</span>
+              {% else %}<span class="chip chip-danger">Inactive</span>{% endif %}
+            </td>
+            <td>
+              {% if u.is_verified %}<span class="chip chip-success"><i class="bi bi-check-circle"></i> Yes</span>
+              {% elif u.user_type == 'doctor' %}<span class="chip chip-warning">Pending</span>
+              {% else %}<span class="chip chip-gray">N/A</span>{% endif %}
+            </td>
+            <td style="color:#64748b;font-size:.8rem;">{{ u.date_joined|date:"d M Y" }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/admin/accounts/customuser/{{ u.pk }}/change/"
+                   class="btn-ap btn-ap-primary btn-ap-sm" title="Edit">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                {% if u != request.user %}
+                <form method="post" action="{% url 'dashboard:admin_toggle_user' pk=u.pk %}"
+                      style="margin:0;"
+                      onsubmit="return confirm('{% if u.is_active %}Deactivate{% else %}Activate{% endif %} {{ u.full_name }}?');">
+                  {% csrf_token %}
+                  <button type="submit"
+                    class="btn-ap btn-ap-sm {% if u.is_active %}btn-ap-danger{% else %}btn-ap-success{% endif %}">
+                    {% if u.is_active %}<i class="bi bi-person-x"></i>{% else %}<i class="bi bi-person-check"></i>{% endif %}
+                  </button>
+                </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="9" style="text-align:center;padding:40px;color:#475569;">
+              No users found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<style>
+.av-role-patient { background: linear-gradient(135deg, #1a6cf8, #0ea5e9) !important; }
+.av-role-doctor  { background: linear-gradient(135deg, #7c3aed, #6d28d9) !important; }
+.av-role-admin   { background: linear-gradient(135deg, #ef4444, #dc2626) !important; }
+</style>
+{% endblock %}

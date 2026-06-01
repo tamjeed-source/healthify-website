@@ -1,0 +1,157 @@
+{% extends 'dashboard/admin_base.html' %}
+{% block title %}Payment Logs{% endblock %}
+{% block page_title %}Payment Logs{% endblock %}
+{% block breadcrumb %}Payments{% endblock %}
+
+{% block content %}
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="stat-card">
+      <div class="stat-icon green">💰</div>
+      <div class="stat-info">
+        <small>Total Revenue</small>
+        <h5>PKR {{ total_rev }}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="stat-card">
+      <div class="stat-icon blue">📋</div>
+      <div class="stat-info">
+        <small>Transactions</small>
+        <h5>{{ txns|length }}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="stat-card">
+      <div class="stat-icon orange">📱</div>
+      <div class="stat-info">
+        <small>Methods Used</small>
+        <h5>4</h5>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ap-section">
+  <div class="ap-section-head">
+    <h6><i class="bi bi-credit-card me-2 text-success"></i>All Transactions</h6>
+    <span class="chip chip-success">PKR {{ total_rev }} Total</span>
+  </div>
+
+  <!-- Filter -->
+  <div class="ap-filter">
+    <form method="get" class="d-flex align-items-center gap-2 flex-wrap" style="width:100%;">
+      <i class="bi bi-funnel" style="color:#475569;"></i>
+      <select name="method">
+        <option value="">All Methods</option>
+        <option value="card"      {% if method == 'card'      %}selected{% endif %}>💳 Card</option>
+        <option value="jazzcash"  {% if method == 'jazzcash'  %}selected{% endif %}>📱 JazzCash</option>
+        <option value="easypaisa" {% if method == 'easypaisa' %}selected{% endif %}>🟢 EasyPaisa</option>
+        <option value="bank"      {% if method == 'bank'      %}selected{% endif %}>🏦 Bank</option>
+      </select>
+      <button type="submit" class="btn-ap btn-ap-primary btn-ap-sm">Filter</button>
+      {% if method %}
+      <a href="{% url 'dashboard:admin_payments' %}"
+         class="btn-ap btn-ap-sm"
+         style="background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);">
+        Clear
+      </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="ap-section-body">
+    <div style="overflow-x:auto;">
+      <table class="ap-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ref ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Paid At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in txns %}
+          <tr>
+            <td style="color:#334155;">{{ forloop.counter }}</td>
+
+            <!-- Ref -->
+            <td>
+              <span style="font-family:monospace;color:#60a5fa;font-weight:600;
+                           font-size:.82rem;letter-spacing:1px;">
+                {{ t.transaction_ref }}
+              </span>
+            </td>
+
+            <!-- Patient -->
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="av-sm">{{ t.patient.first_name|first|upper }}</div>
+                <span style="font-size:.87rem;color:#e2e8f0;">{{ t.patient.full_name }}</span>
+              </div>
+            </td>
+
+            <!-- Doctor -->
+            <td style="color:#94a3b8;font-size:.87rem;">
+              Dr. {{ t.appointment.doctor.full_name }}
+            </td>
+
+            <!-- Method -->
+            <td>
+              {% if t.method == 'card' %}
+                <span class="chip chip-primary">💳 {{ t.card_brand }} ••{{ t.card_last4 }}</span>
+              {% elif t.method == 'jazzcash' %}
+                <span class="chip chip-danger">📱 JazzCash</span>
+              {% elif t.method == 'easypaisa' %}
+                <span class="chip chip-success">🟢 EasyPaisa</span>
+              {% else %}
+                <span class="chip chip-warning">🏦 Bank</span>
+              {% endif %}
+            </td>
+
+            <!-- Amount -->
+            <td>
+              <span style="color:#34d399;font-weight:700;">PKR {{ t.amount }}</span>
+            </td>
+
+            <!-- Status -->
+            <td>
+              {% if t.status == 'success' %}
+                <span class="chip chip-success">✓ Success</span>
+              {% elif t.status == 'pending' %}
+                <span class="chip chip-warning">⏳ Pending</span>
+              {% elif t.status == 'failed' %}
+                <span class="chip chip-danger">✗ Failed</span>
+              {% else %}
+                <span class="chip chip-purple">↩ Refunded</span>
+              {% endif %}
+            </td>
+
+            <!-- Date -->
+            <td style="color:#64748b;font-size:.82rem;">
+              {{ t.paid_at|date:"d M Y"|default:"—" }}<br>
+              <small>{{ t.paid_at|time:"h:i A"|default:"" }}</small>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" style="text-align:center;padding:40px;color:#475569;">
+              No transactions found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

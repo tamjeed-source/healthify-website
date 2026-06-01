@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% block title %}Symptom Results — Healthify{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="res-header">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <div class="section-badge">Analysis Complete</div>
+        <h1 class="res-title">Your <span>Results</span></h1>
+        <p class="res-subtitle">
+          Based on your <strong>{{ symptom_count }} symptom{{ symptom_count|pluralize }}</strong>,
+          we found possible conditions below. Please consult a doctor for accurate diagnosis.
+        </p>
+      </div>
+      <div class="col-lg-4 text-end d-none d-lg-block">
+        <a href="{% url 'symptoms:checker' %}" class="btn btn-hfy-outline-dark">
+          <i class="bi bi-arrow-repeat me-1"></i> Check Again
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- LEFT: Selected Symptoms -->
+    <div class="col-lg-3">
+      <div class="hfy-card" style="position:sticky;top:90px;">
+        <div class="card-head">
+          <h5><i class="bi bi-list-check me-2"></i>Your Symptoms</h5>
+          <p>{{ symptom_count }} selected</p>
+        </div>
+        <div class="p-3">
+          {% for sym in selected_symptoms %}
+          <div class="selected-sym">
+            <i class="bi bi-check-circle-fill me-2" style="color:var(--primary);"></i>
+            {{ sym.name }}
+          </div>
+          {% endfor %}
+          <a href="{% url 'symptoms:checker' %}" class="btn btn-hfy w-100 mt-3 btn-sm">
+            <i class="bi bi-arrow-repeat me-1"></i> Try Again
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div class="col-lg-9">
+
+      {% if results %}
+
+      <!-- Disclaimer -->
+      <div class="disclaimer-box mb-4">
+        <i class="bi bi-info-circle-fill me-2"></i>
+        <div>
+          <strong>Important Disclaimer</strong>
+          <p class="mb-0">These results are AI-estimated based on symptom patterns.
+          This is NOT a medical diagnosis. Always consult a qualified doctor.</p>
+        </div>
+      </div>
+
+      <!-- Result Cards -->
+      {% for result in results %}
+      <div class="result-card mb-4{% if result.disease.is_emergency %} emergency-card{% endif %}">
+
+        <!-- Emergency Banner -->
+        {% if result.disease.is_emergency %}
+        <div class="emergency-banner">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          EMERGENCY — Seek immediate medical attention!
+        </div>
+        {% endif %}
+
+        <div class="result-card-body">
+
+          <!-- Main Disease Info -->
+          <div class="result-main">
+            <div class="result-rank">#{{ forloop.counter }}</div>
+
+            <div class="result-disease-info">
+
+              <!-- Disease Name & Match % -->
+              <div class="match-wrap mb-3">
+                <div class="match-label">
+                  <span class="match-name">{{ result.disease.name }}</span>
+                  <span class="match-pct">{{ result.match_pct }}% match</span>
+                </div>
+                <!-- Match bar — color set via data attribute + JS -->
+                <div class="match-bar">
+                  <div class="match-fill" data-pct="{{ result.match_pct }}"></div>
+                </div>
+              </div>
+
+              <!-- Severity + Specialty badges -->
+              <div class="result-tags mb-3">
+                {% if result.disease.severity == 'mild' %}
+                  <span class="sev-badge sev-mild">🟢 Mild</span>
+                {% elif result.disease.severity == 'moderate' %}
+                  <span class="sev-badge sev-moderate">🟡 Moderate</span>
+                {% else %}
+                  <span class="sev-badge sev-severe">🔴 Severe</span>
+                {% endif %}
+
+                {% if result.disease.recommended_specialty %}
+                <span class="spec-badge">
+                  {{ result.disease.recommended_specialty.icon }}
+                  See: {{ result.disease.recommended_specialty.name }}
+                </span>
+                {% endif %}
+              </div>
+
+              <!-- First Aid Tips -->
+              {% if result.disease.first_aid_tips %}
+              <div class="first-aid-box">
+                <div class="fa-title"><i class="bi bi-heart-pulse-fill me-1"></i>First Aid Tips</div>
+                <p class="mb-0">{{ result.disease.first_aid_tips }}</p>
+              </div>
+              {% endif %}
+
+            </div>
+          </div>
+
+          <!-- Suggested Doctors -->
+          {% if result.doctors %}
+          <div class="result-doctors">
+            <div class="doc-suggest-title">
+              <i class="bi bi-person-badge me-1"></i>Suggested Doctors
+            </div>
+            {% for doc in result.doctors %}
+            <div class="suggest-doc-row">
+              <div class="suggest-doc-left">
+                {% if doc.user.profile_picture %}
+                  <img src="{{ doc.user.profile_picture.url }}" class="suggest-avatar" alt="">
+                {% else %}
+                  <div class="suggest-avatar-ph">
+                    {{ doc.user.first_name|first }}{{ doc.user.last_name|first }}
+                  </div>
+                {% endif %}
+                <div>
+                  <div class="suggest-name">{{ doc.full_name }}</div>
+                  <div class="suggest-fee">PKR {{ doc.consultation_fee }}</div>
+                </div>
+              </div>
+              <a href="{% url 'doctors:detail' doc.pk %}" class="btn-suggest">
+                Book <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Browse All Doctors CTA -->
+      <div class="browse-cta">
+        <div>
+          <h5 style="font-weight:700;margin:0;color:white;">Still not sure?</h5>
+          <p style="color:rgba(255,255,255,0.8);margin:0.25rem 0 0;">Browse all verified doctors and book directly.</p>
+        </div>
+        <a href="{% url 'doctors:list' %}" class="btn btn-hfy-white">
+          <i class="bi bi-search me-1"></i> Browse All Doctors
+        </a>
+      </div>
+
+      {% else %}
+      <!-- No results -->
+      <div class="hfy-card p-5 text-center">
+        <div style="font-size:4rem;margin-bottom:1rem;">🤔</div>
+        <h4 style="font-weight:700;">No Matching Conditions Found</h4>
+        <p style="color:var(--text-light);">We couldn't match your symptoms. Please consult a General Physician.</p>
+        <div class="d-flex gap-3 justify-content-center mt-3">
+          <a href="{% url 'symptoms:checker' %}" class="btn btn-hfy">Try Again</a>
+          <a href="{% url 'doctors:list' %}" class="btn btn-hfy-outline">See Doctors</a>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.res-header { background:linear-gradient(135deg,#EBF8FF,#F0FFFE); padding:2.5rem 0; border-bottom:1px solid var(--border); }
+.res-title { font-size:2.5rem; font-weight:800; color:var(--dark); margin:0.5rem 0; }
+.res-title span { color:var(--primary); }
+.res-subtitle { color:var(--text-light); font-size:0.95rem; line-height:1.7; margin:0; }
+.btn-hfy-outline-dark { border:2px solid var(--dark); color:var(--dark); background:transparent; border-radius:50px; padding:0.65rem 1.5rem; font-weight:600; transition:var(--transition); display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; }
+.btn-hfy-outline-dark:hover { background:var(--dark); color:white; }
+
+.card-head { padding:1rem 1.25rem; border-bottom:1px solid var(--border); }
+.card-head h5 { font-weight:700; margin:0; color:var(--dark); }
+.card-head p { font-size:0.82rem; color:var(--text-light); margin:0.2rem 0 0; }
+.selected-sym { padding:0.45rem 0; border-bottom:1px dashed var(--border); font-size:0.875rem; color:var(--text); }
+.selected-sym:last-child { border-bottom:none; }
+
+.disclaimer-box { background:#FFF8E1; border:1px solid #FFB300; border-radius:var(--radius); padding:1rem 1.25rem; display:flex; gap:0.75rem; font-size:0.875rem; color:#7B5800; }
+.disclaimer-box i { font-size:1.2rem; flex-shrink:0; margin-top:2px; }
+.disclaimer-box strong { display:block; margin-bottom:0.3rem; }
+
+.result-card { background:white; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); overflow:hidden; transition:var(--transition); }
+.result-card:hover { box-shadow:var(--shadow-lg); }
+.emergency-card { border-color:#E53935; box-shadow:0 4px 20px rgba(229,57,53,0.15); }
+.emergency-banner { background:#E53935; color:white; padding:0.6rem 1.25rem; font-weight:700; font-size:0.85rem; display:flex; align-items:center; }
+.result-card-body { padding:1.5rem; display:flex; gap:1.5rem; flex-wrap:wrap; }
+.result-main { flex:1; min-width:250px; display:flex; gap:1rem; }
+.result-rank { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:white; font-weight:800; font-size:0.9rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.result-disease-info { flex:1; }
+
+.match-label { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; }
+.match-name { font-size:1.15rem; font-weight:800; color:var(--dark); }
+.match-pct { font-size:0.85rem; font-weight:700; color:var(--primary); }
+.match-bar { height:10px; background:#EBF8FF; border-radius:50px; overflow:hidden; }
+.match-fill { height:100%; border-radius:50px; transition:width 1s ease; background:linear-gradient(90deg,var(--primary),var(--primary-light)); }
+.match-fill.fill-high { background:linear-gradient(90deg,#E53935,#FF7043); }
+.match-fill.fill-med { background:linear-gradient(90deg,#FF8F00,#FFC107); }
+.match-fill.fill-low { background:linear-gradient(90deg,var(--primary),var(--primary-light)); }
+
+.result-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.sev-badge { padding:0.28rem 0.8rem; border-radius:50px; font-size:0.78rem; font-weight:700; }
+.sev-mild { background:#E8F5E9; color:#2E7D32; }
+.sev-moderate { background:#FFF8E1; color:#F57F17; }
+.sev-severe { background:#FFEBEE; color:#C62828; }
+.spec-badge { background:#E3F2FD; color:#1565C0; padding:0.28rem 0.8rem; border-radius:50px; font-size:0.78rem; font-weight:600; }
+
+.first-aid-box { background:#F1F8E9; border:1px solid #AED581; border-radius:var(--radius-sm); padding:0.75rem 1rem; font-size:0.85rem; color:#33691E; }
+.fa-title { font-weight:700; margin-bottom:0.3rem; }
+
+.result-doctors { min-width:220px; border-left:1px solid var(--border); padding-left:1.5rem; flex-shrink:0; }
+.doc-suggest-title { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-light); margin-bottom:0.75rem; }
+.suggest-doc-row { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.5rem 0; border-bottom:1px dashed var(--border); }
+.suggest-doc-row:last-child { border-bottom:none; }
+.suggest-doc-left { display:flex; align-items:center; gap:0.6rem; }
+.suggest-avatar { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+.suggest-avatar-ph { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:white; font-size:0.8rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.suggest-name { font-size:0.82rem; font-weight:700; color:var(--dark); }
+.suggest-fee { font-size:0.75rem; color:var(--text-light); }
+.btn-suggest { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:white; padding:0.3rem 0.75rem; border-radius:50px; font-size:0.78rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:0.25rem; white-space:nowrap; transition:var(--transition); }
+.btn-suggest:hover { color:white; box-shadow:0 4px 12px rgba(0,119,182,0.3); transform:translateY(-1px); }
+
+.browse-cta { background:linear-gradient(135deg,var(--primary),var(--primary-light)); border-radius:var(--radius); padding:1.5rem 2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.btn-hfy-white { background:white; color:var(--primary); border:none; border-radius:50px; padding:0.65rem 1.75rem; font-weight:700; transition:var(--transition); display:inline-flex; align-items:center; gap:0.4rem; text-decoration:none; }
+.btn-hfy-white:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.12); color:var(--primary); }
+.btn-hfy-outline { border:2px solid var(--primary); color:var(--primary); background:transparent; border-radius:50px; padding:0.6rem 1.5rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem; transition:var(--transition); }
+.btn-hfy-outline:hover { background:var(--primary); color:white; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Apply color classes AND width to match bars based on data-pct attribute
+document.querySelectorAll('.match-fill[data-pct]').forEach(function(el) {
+  var pct = parseInt(el.getAttribute('data-pct'));
+  el.style.width = pct + '%';
+  if (pct >= 80) el.classList.add('fill-high');
+  else if (pct >= 50) el.classList.add('fill-med');
+  else el.classList.add('fill-low');
+});
+</script>
+{% endblock %}

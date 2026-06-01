@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Registration — Healthify{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-bg"><div class="auth-shape s1"></div><div class="auth-shape s2"></div></div>
+  <div class="container">
+    <div class="row justify-content-center py-4">
+      <div class="col-xl-7 col-lg-8">
+        <div class="hfy-form-card animate-up">
+          <div class="hfy-form-header">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem;">🧑‍🦱</div>
+            <h2>Patient Registration</h2>
+            <p>Create your free Healthify account</p>
+          </div>
+          <div class="hfy-form-body">
+            <form method="post" novalidate id="patientRegForm">
+              {% csrf_token %}
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">First Name *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-person input-icon"></i>
+                    {{ form.first_name }}
+                  </div>
+                  {% if form.first_name.errors %}<div class="invalid-feedback d-block">{{ form.first_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Last Name *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-person input-icon"></i>
+                    {{ form.last_name }}
+                  </div>
+                  {% if form.last_name.errors %}<div class="invalid-feedback d-block">{{ form.last_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Username *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-at input-icon"></i>
+                    {{ form.username }}
+                  </div>
+                  {% if form.username.errors %}<div class="invalid-feedback d-block">{{ form.username.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email Address *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-envelope input-icon"></i>
+                    {{ form.email }}
+                  </div>
+                  {% if form.email.errors %}<div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-telephone input-icon"></i>
+                    {{ form.phone }}
+                  </div>
+                  {% if form.phone.errors %}<div class="invalid-feedback d-block">{{ form.phone.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Gender</label>
+                  {{ form.gender }}
+                  {% if form.gender.errors %}<div class="invalid-feedback d-block">{{ form.gender.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Date of Birth</label>
+                  {{ form.date_of_birth }}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Password *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-lock input-icon"></i>
+                    {{ form.password1 }}
+                    <button type="button" class="password-toggle" data-target="#id_password1"><i class="bi bi-eye"></i></button>
+                  </div>
+                  {% if form.password1.errors %}<div class="invalid-feedback d-block">{{ form.password1.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirm Password *</label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-lock-fill input-icon"></i>
+                    {{ form.password2 }}
+                    <button type="button" class="password-toggle" data-target="#id_password2"><i class="bi bi-eye"></i></button>
+                  </div>
+                  {% if form.password2.errors %}<div class="invalid-feedback d-block">{{ form.password2.errors.0 }}</div>{% endif %}
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-hfy w-100 btn-lg mt-4">
+                <i class="bi bi-person-check"></i> Create Patient Account
+              </button>
+
+              <div class="text-center mt-3">
+                <p class="text-muted" style="font-size:0.85rem;">
+                  Are you a doctor? <a href="{% url 'accounts:register_doctor' %}" class="fw-600" style="color:var(--primary);">Register as Doctor</a>
+                </p>
+                <p class="text-muted" style="font-size:0.85rem;">
+                  Already have an account? <a href="{% url 'accounts:login' %}" class="fw-600" style="color:var(--primary);">Sign In</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.auth-section { position:relative; background:linear-gradient(135deg,#EBF8FF,#F0FFFE); min-height:100vh; padding:2rem 0; overflow:hidden; }
+.auth-bg { position:absolute; inset:0; pointer-events:none; }
+.auth-shape { position:absolute; border-radius:50%; background:rgba(0,119,182,0.06); }
+.s1{width:450px;height:450px;top:-150px;right:-100px;} .s2{width:300px;height:300px;bottom:-100px;left:-80px;}
+.input-icon-group { position:relative; }
+.input-icon-group .form-control { padding-left:2.75rem; padding-right:3rem; }
+.input-icon { position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);color:#a0aec0;pointer-events:none;z-index:1; }
+.password-toggle { position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#a0aec0;cursor:pointer;padding:0;z-index:1;font-size:1rem;transition:color 0.2s; }
+.password-toggle:hover { color:var(--primary); }
+</style>
+{% endblock %}

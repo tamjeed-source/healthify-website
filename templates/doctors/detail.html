@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor.full_name }} — Healthify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- ====== LEFT: Doctor Card ====== -->
+    <div class="col-lg-4">
+
+      <!-- Profile Card -->
+      <div class="doc-profile-card mb-3">
+        <div class="doc-profile-top">
+          {% if doctor.user.profile_picture %}
+            <img src="{{ doctor.user.profile_picture.url }}" alt="{{ doctor.full_name }}" class="doc-profile-avatar" />
+          {% else %}
+            <div class="doc-profile-avatar-ph">
+              {{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}
+            </div>
+          {% endif %}
+          <div class="doc-verified-badge">
+            <i class="bi bi-patch-check-fill"></i> Verified
+          </div>
+        </div>
+        <div class="doc-profile-info">
+          <h3>{{ doctor.full_name }}</h3>
+          <div class="doc-spec-tag">
+            {% if doctor.specialty %}{{ doctor.specialty.icon }} {{ doctor.specialty.name }}{% endif %}
+          </div>
+          <div class="doc-qual-tag">{{ doctor.qualification }}</div>
+          <div class="doc-rating-row">
+            <span class="stars">
+              {% for i in "12345" %}
+                {% if forloop.counter <= doctor.average_rating %}⭐{% else %}☆{% endif %}
+              {% endfor %}
+            </span>
+            <span class="rating-num">{{ doctor.average_rating }}/5</span>
+            <span class="review-count">({{ doctor.review_count }} reviews)</span>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="doc-stats-row">
+          <div class="doc-stat">
+            <div class="doc-stat-val">{{ doctor.experience_years }}+</div>
+            <div class="doc-stat-lbl">Years Exp</div>
+          </div>
+          <div class="doc-stat">
+            <div class="doc-stat-val">{{ doctor.total_patients }}+</div>
+            <div class="doc-stat-lbl">Patients</div>
+          </div>
+          <div class="doc-stat">
+            <div class="doc-stat-val">{{ doctor.review_count }}</div>
+            <div class="doc-stat-lbl">Reviews</div>
+          </div>
+        </div>
+
+        <!-- Fee & Book -->
+        <div class="doc-fee-book">
+          <div>
+            <span class="fee-lbl">Consultation Fee</span>
+            <span class="fee-val">PKR {{ doctor.consultation_fee }}</span>
+          </div>
+          {% if user.is_authenticated and user.is_patient %}
+            <a href="{% url 'appointments:book' doctor.pk %}" class="btn btn-hfy w-100 mt-3">
+              <i class="bi bi-calendar-plus"></i> Book Appointment
+            </a>
+          {% elif not user.is_authenticated %}
+            <a href="{% url 'accounts:login' %}?next={% url 'doctors:detail' doctor.pk %}" class="btn btn-hfy w-100 mt-3">
+              <i class="bi bi-box-arrow-in-right"></i> Login to Book
+            </a>
+          {% endif %}
+        </div>
+
+        <!-- Clinic Info -->
+        {% if doctor.clinic_name %}
+        <div class="clinic-info">
+          <i class="bi bi-hospital me-2"></i>
+          <div>
+            <div style="font-weight:600;font-size:0.875rem;">{{ doctor.clinic_name }}</div>
+            <div style="font-size:0.8rem;color:var(--text-light);">{{ doctor.clinic_address }}</div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- ====== RIGHT: Details ====== -->
+    <div class="col-lg-8">
+
+      <!-- About -->
+      {% if doctor.bio %}
+      <div class="detail-card mb-3">
+        <h5 class="detail-head"><i class="bi bi-person-lines-fill me-2"></i>About Doctor</h5>
+        <p style="color:var(--text);line-height:1.8;margin:0;">{{ doctor.bio }}</p>
+      </div>
+      {% endif %}
+
+      <!-- Availability -->
+      <div class="detail-card mb-3">
+        <h5 class="detail-head"><i class="bi bi-clock me-2"></i>Available Days & Hours</h5>
+        {% if availability %}
+        <div class="availability-grid">
+          {% for slot in availability %}
+          <div class="avail-slot {% if slot.is_available %}avail-open{% else %}avail-closed{% endif %}">
+            <div class="avail-day">{{ slot.get_day_of_week_display }}</div>
+            <div class="avail-time">{{ slot.start_time|time:"g:i A" }} – {{ slot.end_time|time:"g:i A" }}</div>
+            <div class="avail-slots-left">Max {{ slot.max_appointments }} patients</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+          <p class="text-muted mb-0">No availability schedule set yet.</p>
+        {% endif %}
+      </div>
+
+      <!-- Reviews -->
+      <div class="detail-card mb-3">
+        <h5 class="detail-head"><i class="bi bi-star me-2"></i>Patient Reviews</h5>
+
+        <!-- Review Summary -->
+        <div class="review-summary mb-3">
+          <div class="review-big-rating">
+            <span class="big-num">{{ doctor.average_rating }}</span>
+            <span class="big-stars">
+              {% for i in "12345" %}
+                {% if forloop.counter <= doctor.average_rating %}⭐{% else %}☆{% endif %}
+              {% endfor %}
+            </span>
+            <span style="font-size:0.85rem;color:var(--text-light);">{{ doctor.review_count }} reviews</span>
+          </div>
+        </div>
+
+        <!-- Reviews List -->
+        {% for review in reviews %}
+        <div class="review-item">
+          <div class="review-header">
+            <div class="reviewer-avatar">{{ review.patient.first_name|first|upper }}</div>
+            <div>
+              <div class="reviewer-name">{{ review.patient.full_name }}</div>
+              <div class="review-stars">
+                {% for i in "12345" %}{% if forloop.counter <= review.rating %}⭐{% endif %}{% endfor %}
+              </div>
+            </div>
+            <div class="review-date ms-auto" style="font-size:0.78rem;color:var(--text-light);">
+              {{ review.created_at|date:"M d, Y" }}
+            </div>
+          </div>
+          {% if review.comment %}
+          <p class="review-text">{{ review.comment }}</p>
+          {% endif %}
+        </div>
+        {% empty %}
+          <p class="text-muted mb-0">No reviews yet. Be the first to review!</p>
+        {% endfor %}
+
+        <!-- Write a Review -->
+        {% if review_form and not user_has_reviewed %}
+        <div class="write-review mt-4">
+          <h6 style="font-weight:700;margin-bottom:1rem;">Write a Review</h6>
+          <form method="post">
+            {% csrf_token %}
+            <!-- Star Rating Picker -->
+            <div class="star-picker mb-3">
+              <span class="star-opt" data-val="1">☆</span>
+              <span class="star-opt" data-val="2">☆</span>
+              <span class="star-opt" data-val="3">☆</span>
+              <span class="star-opt" data-val="4">☆</span>
+              <span class="star-opt" data-val="5">☆</span>
+              {{ review_form.rating }}
+            </div>
+            {{ review_form.comment }}
+            <button type="submit" class="btn btn-hfy mt-2">
+              <i class="bi bi-send"></i> Submit Review
+            </button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.doc-profile-card { background:white; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); overflow:hidden; }
+.doc-profile-top { background:linear-gradient(135deg,#EBF8FF,#E3F2FD); padding:2rem 1.25rem 1.5rem; text-align:center; position:relative; }
+.doc-profile-avatar { width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:var(--shadow-lg); }
+.doc-profile-avatar-ph { width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;font-size:2.5rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:4px solid white;box-shadow:var(--shadow-lg);margin:0 auto; }
+.doc-verified-badge { display:inline-flex;align-items:center;gap:0.3rem;background:#E8F5E9;color:#2E7D32;padding:0.25rem 0.75rem;border-radius:50px;font-size:0.75rem;font-weight:700;margin-top:0.75rem; }
+.doc-profile-info { padding:1rem 1.25rem 0; text-align:center; }
+.doc-profile-info h3 { font-weight:800;font-size:1.3rem;color:var(--dark);margin-bottom:0.3rem; }
+.doc-spec-tag { font-size:0.9rem;color:var(--primary);font-weight:600;margin-bottom:0.2rem; }
+.doc-qual-tag { font-size:0.8rem;color:var(--text-light);margin-bottom:0.75rem; }
+.doc-rating-row { display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:0.85rem;margin-bottom:0.5rem; }
+.rating-num { font-weight:700;color:var(--dark); }
+.review-count { color:var(--text-light);font-size:0.8rem; }
+.doc-stats-row { display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+.doc-stat { flex:1;text-align:center;padding:1rem 0.5rem; border-right:1px solid var(--border); }
+.doc-stat:last-child { border-right:none; }
+.doc-stat-val { font-size:1.4rem;font-weight:800;color:var(--primary); }
+.doc-stat-lbl { font-size:0.72rem;color:var(--text-light); }
+.doc-fee-book { padding:1rem 1.25rem; }
+.fee-lbl { display:block;font-size:0.75rem;color:var(--text-light); }
+.fee-val { font-size:1.5rem;font-weight:800;color:var(--dark); }
+.clinic-info { display:flex;align-items:flex-start;gap:0.5rem;padding:0.75rem 1.25rem 1rem;border-top:1px solid var(--border);font-size:0.875rem;color:var(--text); }
+.clinic-info i { color:var(--primary);font-size:1.1rem;margin-top:2px; }
+
+.detail-card { background:white;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:1.5rem; }
+.detail-head { font-weight:700;color:var(--dark);font-size:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);margin-bottom:1rem; }
+
+/* Availability */
+.availability-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.75rem; }
+.avail-slot { border-radius:10px;padding:0.75rem;text-align:center;border:1px solid; }
+.avail-open { background:#E8F5E9;border-color:#A5D6A7; }
+.avail-closed { background:#FFEBEE;border-color:#FFCDD2;opacity:0.7; }
+.avail-day { font-weight:700;font-size:0.8rem;color:var(--dark); }
+.avail-time { font-size:0.75rem;color:var(--text-light);margin:0.2rem 0; }
+.avail-slots-left { font-size:0.7rem;color:var(--primary);font-weight:600; }
+
+/* Reviews */
+.review-summary { background:linear-gradient(135deg,#EBF8FF,#E3F2FD);border-radius:var(--radius-sm);padding:1rem;display:inline-block; }
+.review-big-rating { display:flex;align-items:center;gap:0.75rem; }
+.big-num { font-size:2.5rem;font-weight:900;color:var(--dark); }
+.review-item { padding:1rem 0;border-bottom:1px solid var(--border); }
+.review-item:last-child { border-bottom:none; }
+.review-header { display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem; }
+.reviewer-avatar { width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;flex-shrink:0; }
+.reviewer-name { font-weight:600;font-size:0.875rem;color:var(--dark); }
+.review-text { font-size:0.875rem;color:var(--text-light);margin:0.25rem 0 0 2.75rem; }
+
+/* Star Picker */
+.star-picker { display:flex;gap:0.5rem; }
+.star-opt { font-size:1.75rem;cursor:pointer;transition:transform 0.2s;line-height:1; }
+.star-opt:hover,.star-opt.active { transform:scale(1.2); }
+.write-review { border-top:1px solid var(--border);padding-top:1rem; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Star rating picker
+const stars = document.querySelectorAll('.star-opt');
+const ratingInput = document.getElementById('id_rating_value');
+if (stars.length && ratingInput) {
+  stars.forEach((star, idx) => {
+    star.addEventListener('mouseover', () => {
+      stars.forEach((s,i) => s.textContent = i <= idx ? '⭐' : '☆');
+    });
+    star.addEventListener('click', () => {
+      ratingInput.value = idx + 1;
+      stars.forEach((s,i) => s.classList.toggle('active', i <= idx));
+    });
+  });
+  document.querySelector('.star-picker')?.addEventListener('mouseleave', () => {
+    const val = parseInt(ratingInput.value) || 0;
+    stars.forEach((s,i) => s.textContent = i < val ? '⭐' : '☆');
+  });
+}
+</script>
+{% endblock %}

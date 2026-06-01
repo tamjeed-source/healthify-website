@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthify — Logo Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F7FAFC;
+      color: #2D3748;
+      min-height: 100vh;
+      padding: 3rem 2rem;
+    }
+
+    /* ---- PAGE HEADER ---- */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .page-header .badge {
+      display: inline-block;
+      background: rgba(0,119,182,0.1);
+      color: #0077B6;
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .page-header h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0D1B2A;
+      margin-bottom: 0.4rem;
+    }
+    .page-header h1 span {
+      background: linear-gradient(135deg, #0077B6, #00B4D8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-header p {
+      color: #718096;
+      font-size: 0.95rem;
+    }
+
+    /* ---- GRID ---- */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+
+    .logo-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,119,182,0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .logo-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 60px rgba(0,119,182,0.2);
+    }
+
+    .logo-card .card-label {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-card .card-body {
+      padding: 3rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+    }
+
+    /* Light Card */
+    .card-light .card-label {
+      background: #EBF8FF;
+      color: #0077B6;
+      border-bottom: 1px solid #BEE3F8;
+    }
+    .card-light .card-body {
+      background: #ffffff;
+    }
+
+    /* Dark Card */
+    .card-dark .card-label {
+      background: #0D1B2A;
+      color: #90E0EF;
+      border-bottom: 1px solid rgba(144,224,239,0.15);
+    }
+    .card-dark .card-body {
+      background: linear-gradient(135deg, #0D1B2A, #1a3a52);
+    }
+
+    /* Icon Card */
+    .card-icon .card-label {
+      background: linear-gradient(135deg, #0077B6, #00B4D8);
+      color: white;
+      border-bottom: none;
+    }
+    .card-icon .card-body {
+      background: linear-gradient(135deg, #f0f9ff, #e0f4fd);
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .icon-sizes {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* ---- COLOR PALETTE ---- */
+    .palette-section {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    .palette-section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0D1B2A;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .palette-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      flex: 1;
+      min-width: 140px;
+    }
+    .swatch-color {
+      height: 80px;
+    }
+    .swatch-info {
+      background: white;
+      padding: 0.75rem;
+    }
+    .swatch-name { font-size: 0.8rem; font-weight: 700; color: #0D1B2A; }
+    .swatch-hex { font-size: 0.72rem; color: #718096; font-family: monospace; }
+
+    /* ---- USAGE GUIDE ---- */
+    .usage-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(0,119,182,0.08);
+      border: 1px solid #E2E8F0;
+    }
+    .usage-section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0D1B2A;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .usage-item {
+      background: #F7FAFC;
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid #E2E8F0;
+    }
+    .usage-item .file-tag {
+      display: inline-block;
+      background: rgba(0,119,182,0.1);
+      color: #0077B6;
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: monospace;
+      margin-bottom: 0.6rem;
+    }
+    .usage-item p {
+      font-size: 0.82rem;
+      color: #718096;
+      line-height: 1.5;
+    }
+    .usage-item strong { color: #2D3748; }
+
+    /* Dot indicator */
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="badge">🎨 Brand Assets</div>
+    <h1>Healthify <span>Logo Suite</span></h1>
+    <p>3 variants designed to match your website's Medical Blue theme</p>
+  </div>
+
+  <!-- LOGO GRID -->
+  <div class="logo-grid">
+
+    <!-- Light / Navbar Logo -->
+    <div class="logo-card card-light">
+      <div class="card-label">
+        <span class="dot" style="background:#0077B6;"></span>
+        Light Version — Navbar Use
+      </div>
+      <div class="card-body">
+        <img src="../static/images/healthify_logo.svg" alt="Healthify Logo Light" style="max-width:280px; width:100%;"/>
+      </div>
+    </div>
+
+    <!-- Dark / Footer Logo -->
+    <div class="logo-card card-dark">
+      <div class="card-label">
+        <span class="dot" style="background:#90E0EF;"></span>
+        Dark Version — Footer Use
+      </div>
+      <div class="card-body">
+        <img src="../static/images/healthify_logo_dark.svg" alt="Healthify Logo Dark" style="max-width:280px; width:100%;"/>
+      </div>
+    </div>
+
+    <!-- Icon Only -->
+    <div class="logo-card card-icon">
+      <div class="card-label">
+        <span class="dot" style="background:white;"></span>
+        Icon Only — Favicon & Small Use
+      </div>
+      <div class="card-body">
+        <div class="icon-sizes">
+          <img src="../static/images/healthify_icon.svg" alt="Icon 64px" style="width:64px; height:64px;"/>
+          <img src="../static/images/healthify_icon.svg" alt="Icon 48px" style="width:48px; height:48px;"/>
+          <img src="../static/images/healthify_icon.svg" alt="Icon 32px" style="width:32px; height:32px;"/>
+          <img src="../static/images/healthify_icon.svg" alt="Icon 24px" style="width:24px; height:24px;"/>
+        </div>
+        <p style="font-size:0.78rem; color:#718096;">64px · 48px · 32px · 24px</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COLOR PALETTE -->
+  <div class="palette-section">
+    <h2>🎨 Brand Color Palette</h2>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0077B6;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Primary Blue</div>
+          <div class="swatch-hex">#0077B6</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#00B4D8;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Light Blue</div>
+          <div class="swatch-hex">#00B4D8</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#90E0EF;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Accent Cyan</div>
+          <div class="swatch-hex">#90E0EF</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0D1B2A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Dark Navy</div>
+          <div class="swatch-hex">#0D1B2A</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg,#0077B6,#00B4D8);"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Brand Gradient</div>
+          <div class="swatch-hex">#0077B6 → #00B4D8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <br/>
+
+  <!-- USAGE GUIDE -->
+  <div class="usage-section">
+    <h2>📁 File Locations & Usage Guide</h2>
+    <div class="usage-grid">
+      <div class="usage-item">
+        <div class="file-tag">healthify_logo.svg</div>
+        <p><strong>Navbar / White background</strong><br/>Use on light pages, login screen, cards</p>
+      </div>
+      <div class="usage-item">
+        <div class="file-tag">healthify_logo_dark.svg</div>
+        <p><strong>Footer / Dark background</strong><br/>Use in footer section & dark-themed areas</p>
+      </div>
+      <div class="usage-item">
+        <div class="file-tag">healthify_icon.svg</div>
+        <p><strong>Favicon / Small icon</strong><br/>Use as browser tab icon, app icon, tiny placements</p>
+      </div>
+      <div class="usage-item">
+        <div class="file-tag">static/images/</div>
+        <p><strong>All files saved at:</strong><br/><code>static/images/</code> folder in your project</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

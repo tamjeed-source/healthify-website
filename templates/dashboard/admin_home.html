@@ -1,0 +1,190 @@
+{% extends 'dashboard/admin_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumb %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ── Stat Cards ── -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-2-4">
+    <div class="stat-card">
+      <div class="stat-icon blue">👥</div>
+      <div class="stat-info">
+        <small>Total Patients</small>
+        <h5>{{ total_patients }}</h5>
+        <div class="trend trend-up"><i class="bi bi-arrow-up-short"></i> Active</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-2-4">
+    <div class="stat-card">
+      <div class="stat-icon purple">👨‍⚕️</div>
+      <div class="stat-info">
+        <small>Total Doctors</small>
+        <h5>{{ total_doctors }}</h5>
+        <div class="trend trend-up"><i class="bi bi-patch-check"></i> Registered</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-2-4">
+    <div class="stat-card">
+      <div class="stat-icon green">📅</div>
+      <div class="stat-info">
+        <small>Total Appointments</small>
+        <h5>{{ total_appts }}</h5>
+        <div class="trend trend-up">Today: {{ today_appts }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-2-4">
+    <div class="stat-card">
+      <div class="stat-icon orange">💰</div>
+      <div class="stat-info">
+        <small>Total Revenue</small>
+        <h5>PKR {{ total_revenue }}</h5>
+        <div class="trend trend-up"><i class="bi bi-arrow-up-short"></i> Payments</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-2-4">
+    <div class="stat-card">
+      <div class="stat-icon red">⚠️</div>
+      <div class="stat-info">
+        <small>Pending Verify</small>
+        <h5>{{ pending_doctors }}</h5>
+        <div class="trend trend-down">Doctors</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <!-- ── Recent Appointments ── -->
+  <div class="col-lg-7">
+    <div class="ap-section">
+      <div class="ap-section-head">
+        <h6><i class="bi bi-calendar-check me-2 text-primary"></i>Recent Appointments</h6>
+        <a href="{% url 'dashboard:admin_appointments' %}" class="btn-ap btn-ap-primary btn-ap-sm">
+          View All
+        </a>
+      </div>
+      <div class="ap-section-body">
+        <table class="ap-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Payment</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in recent_appts %}
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="av-sm">{{ a.patient.first_name|first|upper }}</div>
+                  <span>{{ a.patient.full_name }}</span>
+                </div>
+              </td>
+              <td>Dr. {{ a.doctor.full_name }}</td>
+              <td>{{ a.appointment_date|date:"d M" }}<br>
+                <small style="color:#475569;">{{ a.appointment_time|time:"h:i A" }}</small>
+              </td>
+              <td>
+                {% if a.status == 'confirmed' %}<span class="chip chip-primary">Confirmed</span>
+                {% elif a.status == 'completed' %}<span class="chip chip-success">Completed</span>
+                {% elif a.status == 'cancelled' %}<span class="chip chip-danger">Cancelled</span>
+                {% elif a.status == 'pending' %}<span class="chip chip-warning">Pending</span>
+                {% else %}<span class="chip chip-gray">{{ a.get_status_display }}</span>{% endif %}
+              </td>
+              <td>
+                {% if a.payment_status == 'paid' %}<span class="chip chip-success">Paid</span>
+                {% else %}<span class="chip chip-warning">Unpaid</span>{% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;color:#475569;padding:30px;">No appointments yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Right Column ── -->
+  <div class="col-lg-5 d-flex flex-column gap-4">
+
+    <!-- Pending Doctors -->
+    <div class="ap-section">
+      <div class="ap-section-head">
+        <h6><i class="bi bi-person-badge me-2" style="color:#f59e0b;"></i>Pending Verification</h6>
+        <a href="{% url 'dashboard:admin_doctors' %}" class="btn-ap btn-ap-primary btn-ap-sm">All</a>
+      </div>
+      <div class="ap-section-body" style="padding:8px 16px;">
+        {% for d in unverified %}
+        <div class="d-flex align-items-center gap-10 py-2"
+             style="border-bottom:1px solid rgba(255,255,255,0.05); gap:12px;">
+          <div class="av-sm" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+            {{ d.first_name|first|upper }}
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:.87rem;color:#e2e8f0;font-weight:600;">Dr. {{ d.full_name }}</div>
+            <small style="color:#475569;">{{ d.email }}</small>
+          </div>
+          <form method="post" action="{% url 'dashboard:admin_verify_doctor' pk=d.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="verify">
+            <button type="submit" class="btn-ap btn-ap-success btn-ap-sm">
+              <i class="bi bi-check-lg"></i>
+            </button>
+          </form>
+        </div>
+        {% empty %}
+        <p style="text-align:center;color:#475569;padding:20px;font-size:.85rem;">
+          All doctors verified ✅
+        </p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Recent Payments -->
+    <div class="ap-section">
+      <div class="ap-section-head">
+        <h6><i class="bi bi-credit-card me-2 text-success"></i>Recent Payments</h6>
+        <a href="{% url 'dashboard:admin_payments' %}" class="btn-ap btn-ap-primary btn-ap-sm">All</a>
+      </div>
+      <div class="ap-section-body" style="padding:8px 16px;">
+        {% for p in recent_payments %}
+        <div class="d-flex align-items-center justify-content-between py-2"
+             style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <div>
+            <div style="font-size:.85rem;color:#e2e8f0;font-weight:600;">
+              {{ p.patient.full_name }}
+            </div>
+            <small style="color:#64748b;font-size:.75rem;">{{ p.transaction_ref }}</small>
+          </div>
+          <div style="text-align:right;">
+            <div style="color:#34d399;font-weight:700;font-size:.9rem;">PKR {{ p.amount }}</div>
+            <small style="color:#475569;">{{ p.paid_at|date:"d M"|default:"—" }}</small>
+          </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center;color:#475569;padding:20px;font-size:.85rem;">No payments yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+.col-xl-2-4 { flex: 0 0 auto; width: 20%; }
+@media(max-width:1200px){ .col-xl-2-4{ width:33.33%; } }
+@media(max-width:768px) { .col-xl-2-4{ width:50%; } }
+@media(max-width:480px) { .col-xl-2-4{ width:100%; } }
+</style>
+{% endblock %}

@@ -1,0 +1,726 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Healthify — Your Healthcare Companion in Kharian{% endblock %}
+
+{% block content %}
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero-section">
+  <div class="hero-bg-shapes">
+    <div class="hero-shape shape-1"></div>
+    <div class="hero-shape shape-2"></div>
+    <div class="hero-shape shape-3"></div>
+  </div>
+  <div class="container">
+    <div class="row align-items-center min-vh-85">
+      <div class="col-lg-6 hero-content animate-up">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          🏙️ Serving Kharian & Surroundings
+        </div>
+        <h1 class="hero-title">
+          Your Health,<br>
+          <span class="gradient-text">Our Priority</span>
+        </h1>
+        <p class="hero-subtitle">
+          Book appointments with verified doctors in Kharian instantly.
+          Check symptoms, manage reports — all in one place.
+        </p>
+        <div class="hero-actions">
+          <a href="{% url 'doctors:list' %}" class="btn btn-hfy btn-lg">
+            <i class="bi bi-search"></i> Find a Doctor
+          </a>
+          {% if not user.is_authenticated %}
+          <a href="{% url 'accounts:register' %}" class="btn btn-hfy-outline-dark btn-lg">
+            <i class="bi bi-person-plus"></i> Register Free
+          </a>
+          {% else %}
+          <a href="{% url 'symptoms:checker' %}" class="btn btn-hfy-outline-dark btn-lg">
+            <i class="bi bi-activity"></i> Check Symptoms
+          </a>
+          {% endif %}
+        </div>
+        <!-- Trust Badges -->
+        <div class="hero-trust">
+          <div class="trust-item"><i class="bi bi-shield-check-fill"></i> Verified Doctors</div>
+          <div class="trust-item"><i class="bi bi-lock-fill"></i> Secure Payments</div>
+          <div class="trust-item"><i class="bi bi-clock-fill"></i> 24/7 Available</div>
+        </div>
+      </div>
+      <div class="col-lg-6 hero-visual animate-up-delay d-none d-lg-flex">
+        <div class="hero-card-stack">
+          <!-- Floating Doctor Card -->
+          <div class="floating-card card-doctor">
+            <div class="fc-avatar">👨‍⚕️</div>
+            <div class="fc-info">
+              <div class="fc-name">Dr. Ahmed Raza</div>
+              <div class="fc-spec">General Physician</div>
+              <div class="fc-rating">⭐ 4.9 · Available Today</div>
+            </div>
+          </div>
+          <!-- Main Illustration -->
+          <div class="hero-illustration">
+            <div class="illus-circle">
+              <span class="illus-icon">🏥</span>
+            </div>
+          </div>
+          <!-- Floating Appointment Card -->
+          <div class="floating-card card-appointment">
+            <i class="bi bi-calendar-check-fill card-icon"></i>
+            <div>
+              <div class="fc-label">Next Appointment</div>
+              <div class="fc-value">Today, 3:00 PM</div>
+            </div>
+          </div>
+          <!-- Floating Stats -->
+          <div class="floating-card card-stats">
+            <div class="stat-mini"><span class="stat-num">50+</span><span class="stat-lbl">Doctors</span></div>
+            <div class="stat-mini"><span class="stat-num">1K+</span><span class="stat-lbl">Patients</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS BAR ========== -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3 stat-item" data-animate>
+        <div class="stat-number" data-count="50" data-suffix="+">0+</div>
+        <div class="stat-label">Verified Doctors</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" data-animate>
+        <div class="stat-number" data-count="1000" data-suffix="+">0+</div>
+        <div class="stat-label">Happy Patients</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" data-animate>
+        <div class="stat-number" data-count="15" data-suffix="+">0+</div>
+        <div class="stat-label">Specialties</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" data-animate>
+        <div class="stat-number" data-count="99" data-suffix="%">0%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how-section py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="section-badge">Simple Steps</div>
+      <h2 class="section-title">How <span>Healthify</span> Works</h2>
+      <p class="section-subtitle">Book your appointment in 3 easy steps</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-animate>
+        <div class="how-card">
+          <div class="how-number">01</div>
+          <div class="how-icon">🔍</div>
+          <h5>Search Doctor</h5>
+          <p>Find verified doctors by specialty, name, or availability in Kharian.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-animate>
+        <div class="how-card">
+          <div class="how-number">02</div>
+          <div class="how-icon">📅</div>
+          <h5>Book Appointment</h5>
+          <p>Choose your preferred date and time slot. Get instant confirmation.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-animate>
+        <div class="how-card">
+          <div class="how-number">03</div>
+          <div class="how-icon">💊</div>
+          <h5>Get Treated</h5>
+          <p>Visit the doctor, receive diagnosis, and access your reports online.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section class="features-section py-5 bg-light-blue">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="section-badge">Why Choose Us</div>
+      <h2 class="section-title">Everything You <span>Need</span></h2>
+    </div>
+    <div class="row g-4">
+      {% for feat in features %}
+      <div class="col-lg-4 col-md-6" data-animate>
+        <div class="feature-card">
+          <div class="feature-icon">{{ feat.icon }}</div>
+          <h5>{{ feat.title }}</h5>
+          <p>{{ feat.desc }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h5>Real-time Booking</h5>
+          <p>Book appointments instantly and check live doctor availability.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">🔬</div>
+          <h5>Symptom Checker</h5>
+          <p>Enter your symptoms and get guided to the right specialist.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h5>Secure Payment</h5>
+          <p>Pay online safely with our integrated payment gateway.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h5>Digital Reports</h5>
+          <p>Access your medical reports and diagnosis anytime, anywhere.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h5>Verified Doctors</h5>
+          <p>All doctors are verified by our admin team for your safety.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h5>Notifications</h5>
+          <p>Get reminders for upcoming appointments and report updates.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+{% if not user.is_authenticated %}
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box" data-animate>
+      <div class="cta-shapes">
+        <div class="cta-shape s1"></div>
+        <div class="cta-shape s2"></div>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="cta-title">Ready to Take Control of Your Health?</h2>
+          <p class="cta-subtitle">Join thousands of patients in Kharian using Healthify.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+          <a href="{% url 'accounts:register' %}" class="btn btn-hfy-white btn-lg">
+            <i class="bi bi-person-plus-fill"></i> Get Started Free
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ---- HERO ---- */
+  .hero-section {
+    background: linear-gradient(135deg, #EBF8FF 0%, #F0FFFE 50%, #F7FAFC 100%);
+    padding: 2rem 0 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .min-vh-85 {
+    min-height: 85vh;
+  }
+
+  .hero-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0, 180, 216, 0.06);
+  }
+
+  .shape-1 {
+    width: 500px;
+    height: 500px;
+    top: -150px;
+    right: -100px;
+  }
+
+  .shape-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    left: -50px;
+  }
+
+  .shape-3 {
+    width: 200px;
+    height: 200px;
+    top: 30%;
+    left: 40%;
+    background: rgba(0, 119, 182, 0.04);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 119, 182, 0.1);
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: scale(1.4);
+      opacity: 0.6;
+    }
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .btn-hfy-outline-dark {
+    border: 2px solid var(--dark);
+    color: var(--dark);
+    background: transparent;
+    border-radius: 50px;
+    padding: 0.7rem 2rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .btn-hfy-outline-dark:hover {
+    background: var(--dark);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
+  .trust-item i {
+    color: var(--primary);
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 450px;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 100%;
+    height: 450px;
+  }
+
+  .hero-illustration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .illus-circle {
+    width: 240px;
+    height: 240px;
+    background: linear-gradient(135deg, rgba(0, 119, 182, 0.12), rgba(0, 180, 216, 0.12));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed rgba(0, 119, 182, 0.2);
+    animation: spin-slow 20s linear infinite;
+  }
+
+  .illus-icon {
+    font-size: 5rem;
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0)
+    }
+
+    to {
+      transform: rotate(360deg)
+    }
+  }
+
+  .floating-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(0, 119, 182, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: float-card 4s ease-in-out infinite;
+    border: 1px solid rgba(0, 119, 182, 0.1);
+  }
+
+  .card-doctor {
+    top: 40px;
+    left: 0;
+    min-width: 220px;
+  }
+
+  .card-appointment {
+    bottom: 120px;
+    right: 0;
+    animation-delay: 1s;
+  }
+
+  .card-stats {
+    bottom: 40px;
+    left: 20px;
+    animation-delay: 2s;
+    gap: 1.5rem;
+  }
+
+  @keyframes float-card {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .fc-avatar {
+    font-size: 2.2rem;
+  }
+
+  .fc-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  .fc-spec {
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  .fc-rating {
+    font-size: 0.78rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    color: var(--primary);
+  }
+
+  .fc-label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+
+  .fc-value {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  .stat-mini {
+    text-align: center;
+  }
+
+  .stat-num {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-lbl {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  /* ---- STATS BAR ---- */
+  .stats-bar {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 2.5rem 0;
+    color: white;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .stat-item:last-child {
+    border-right: none;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 0.3rem;
+  }
+
+  /* ---- HOW IT WORKS ---- */
+  .how-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(0, 119, 182, 0.2);
+  }
+
+  .how-number {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(0, 119, 182, 0.06);
+    line-height: 1;
+  }
+
+  .how-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .how-card h5 {
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .how-card p {
+    font-size: 0.875rem;
+    color: var(--text-light);
+  }
+
+  /* ---- FEATURES ---- */
+  .bg-light-blue {
+    background: linear-gradient(135deg, #EBF8FF 0%, #F0FFFE 100%);
+  }
+
+  .feature-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .feature-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h5 {
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card p {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    padding: 4rem 0;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 24px;
+    padding: 3rem 3.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cta-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .s1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -50px;
+  }
+
+  .s2 {
+    width: 200px;
+    height: 200px;
+    bottom: -80px;
+    left: -30px;
+  }
+
+  .cta-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-subtitle {
+    opacity: 0.85;
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .btn-hfy-white {
+    background: white;
+    color: var(--primary);
+    border: none;
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-weight: 700;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .btn-hfy-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    color: var(--primary);
+  }
+
+  @media (max-width:768px) {
+    .hero-title {
+      font-size: 2.2rem;
+    }
+
+    .cta-box {
+      padding: 2rem 1.5rem;
+    }
+
+    .cta-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+{% endblock %}
